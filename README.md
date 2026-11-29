@@ -12,7 +12,7 @@ courses/                   대학원 과목 (KAIST I&TM)
   <과목>/index.html        과목 소개 + 과제 목록
   <과목>/<과제>/index.html 과제 페이지
 battle-case-webapp/         유사 전투사례 분석 웹앱 작업 기록(의미지도 포함)
-battle-case-webapp/intro.html  웹앱 소개(홈 04 단추에서 들어옴, Vercel 웹앱으로 연결)
+battle-case-webapp/intro.html  웹앱 소개 발표자료 5장(소개·자료 현황·저작권 보완·의미지도·유사도 개선 전후, 홈 04 단추에서 들어옴, Vercel 웹앱으로 연결)
 venture-plan/               사업기획 (과목 내용을 사업에 적용)
   climate-tech/            기후테크 사업기획
 macro-notes/               매크로 투자노트
