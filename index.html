@@ -106,6 +106,10 @@
   .layers .num { font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; margin-top: 2px; }
   .layers h3 { font-size: 1rem; margin-bottom: 2px; }
   .layers p { font-size: 0.92rem; color: var(--muted); margin: 0; }
+  .layers li.linked { padding: 0; }
+  .layers li.linked a { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; text-decoration: none; border-radius: 12px; flex: 1; }
+  .layers li.linked:hover { background: var(--accent-soft); }
+  .layers .go { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-left: 6px; white-space: nowrap; }
   .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; margin-top: 28px; }
   .principles h3 { font-size: 0.98rem; margin-bottom: 4px; }
   .principles h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; }
@@ -208,9 +212,11 @@
     </p>
 
     <ol class="layers">
-      <li>
-        <span class="num">04</span>
-        <div><h3>의사결정 지원 앱</h3><p>LLM 기반 질의·보고 요약, 지휘관용 상황 대시보드</p></div>
+      <li class="linked">
+        <a href="battle-case-webapp/intro.html">
+          <span class="num">04</span>
+          <div><h3>유사 전투사례 분석 웹앱 <span class="go">소개 보기 →</span></h3><p>작전 상황을 적으면 공개 자료로 만든 전투사례에서 비슷한 과거 전투를 찾아 보고서로 정리하는 의사결정 지원 앱</p></div>
+        </a>
       </li>
       <li>
         <span class="num">03</span>
@@ -229,7 +235,7 @@
     <div class="focus">
       <p class="focus-label">적용 분야 01 · 대표 과제</p>
       <h3 class="focus-title">워게임과 훈련, 판단의 속도와 깊이를 함께 높이다</h3>
-      <div class="chips"><span>03 분석 · M&amp;S 모델</span><span>04 의사결정 지원 앱</span></div>
+      <div class="chips"><span>03 분석 · M&amp;S 모델</span><span>04 유사 전투사례 분석 웹앱</span></div>
       <div class="focus-grid">
         <div>
           <h4>Accelerated Wargaming</h4>
@@ -330,8 +336,8 @@
     </div>
     <div class="project">
       <div>
-        <h3><a href="battle-case-webapp/index.html">유사 전투사례 분석 웹앱 →</a></h3>
-        <p>작전 상황을 적으면 공개 자료로 만든 전투사례 카드에서 비슷한 사례를 찾아 정리하는 웹앱입니다. 만드는 과정과 전투사례 의미지도를 기록합니다.</p>
+        <h3><a href="battle-case-webapp/intro.html">유사 전투사례 분석 웹앱 →</a></h3>
+        <p>작전 상황을 적으면 공개 자료로 만든 전투사례 카드에서 비슷한 사례를 찾아 정리하는 웹앱입니다. 소개 페이지에서 웹앱으로 바로 가고, <a href="battle-case-webapp/index.html">작업 기록·의미지도</a>도 볼 수 있습니다.</p>
       </div>
       <span class="tag live">진행 중</span>
     </div>
