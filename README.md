@@ -11,6 +11,7 @@ courses/                   대학원 과목 (KAIST I&TM)
   index.html               과목 목록
   <과목>/index.html        과목 소개 + 과제 목록
   <과목>/<과제>/index.html 과제 페이지
+battle-case-webapp/         유사 전투사례 분석 웹앱 작업 기록(의미지도 포함)
 venture-plan/               사업기획 (과목 내용을 사업에 적용)
   climate-tech/            기후테크 사업기획
 macro-notes/               매크로 투자노트
