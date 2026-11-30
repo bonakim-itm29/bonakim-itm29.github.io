@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여러 모델로 만들고 검증하기</title>
+<meta name="description" content="유사 전투사례 웹앱에서 검색용 요약 글, 시험 정답, 검색 순위를 여러 모델이 만들고 서로 검증하는 세 가지 흐름을 한 장씩 정리했습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .viz{--ok:#00b894;--no:#ec4647;--mid:#f2a600;--bar:#257de0;--c4:#8e5bd9}
+  @media (prefers-color-scheme: dark){.viz{--ok:#00a888;--no:#eb6263;--mid:#d28e05;--bar:#338ced;--c4:#a57ae6}}
+  .wide{max-width:1040px}
+  h2{margin-top:56px;display:flex;align-items:center;gap:12px}
+  h2 .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-size:1.05rem;flex:none}
+  .q{font-size:1.05rem;color:var(--muted);margin:-4px 0 18px}
+  .flow{display:flex;align-items:stretch;gap:0;margin:12px 0 8px;flex-wrap:nowrap}
+  .step{flex:1 1 0;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px 14px 12px;min-width:0}
+  .step .who{font-size:.78rem;font-weight:700;color:var(--c);letter-spacing:.02em}
+  .step b{display:block;font-size:1.05rem;margin:2px 0 6px}
+  .step p{margin:0;font-size:.9rem;line-height:1.55}
+  .arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--muted);font-size:1.3rem}
+  .branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  .branch .step{border-top-width:3px}
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 6px}
+  .num{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+  .num b{display:block;font-size:1.7rem;line-height:1.15;letter-spacing:-.02em}
+  .num span{font-size:.85rem;color:var(--muted)}
+  .prov{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:3px;background:var(--mid);color:#fff}
+  .take{border-left:4px solid var(--c);padding:6px 0 6px 14px;margin:16px 0;font-size:.98rem}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
+  table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  table.cmp th{font-weight:600;color:var(--muted);font-size:.82rem}
+  table.cmp td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (max-width:760px){table.cmp{min-width:560px}}
+  .barrow{display:grid;grid-template-columns:180px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+  .track{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+  .fill{height:100%;border-radius:6px;background:var(--c)}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+  .principles div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.55}
+  .principles b{display:block;font-size:1rem;margin-bottom:4px}
+  @media (max-width:760px){
+    .flow{flex-direction:column}.arrow{flex-basis:24px;transform:rotate(90deg)}
+    .branch{grid-template-columns:1fr}
+    .barrow{grid-template-columns:1fr 48px}.barrow .lab{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html" class="logo">김보나</a><ul>
+<li><a href="../index.html#projects">프로젝트</a></li><li><a href="../courses/index.html">대학원 과목</a></li><li><a href="../macro-notes/index.html">투자노트</a></li>
+</ul></div></nav>
+<main class="wrap wide viz">
+<p class="crumb"><a href="../index.html">홈</a> / <a href="intro.html">유사 전투사례 분석 웹앱</a> / <a href="index.html">작업 기록</a> / 여러 모델로 만들고 검증하기</p>
+<header class="page">
+  <span class="eyebrow">발표 자료 · 2026-11-30</span>
+  <h1>한 모델이 만들고, 다른 모델이 검증한다</h1>
+  <p class="lead">검색에 쓰는 요약 글, 검색을 채점하는 정답, 검색 순위. 이 세 가지를 모델 하나에 맡기지 않고 쓰는 모델과 검증하는 모델을 나눴습니다. 의견이 갈리면 근거를 들어 토론하게 했습니다.</p>
+</header>
+
+<section>
+  <h2 style="--c:var(--bar)"><span class="no">0</span>세 가지 원칙</h2>
+  <div class="principles">
+    <div><b>쓰는 모델 ≠ 검증하는 모델</b>같은 모델은 자기 실수를 잘 못 봅니다. 검증은 다른 모델이 원문을 보고 합니다.</div>
+    <div><b>갈린 것만 토론</b>모두 같은 답이면 바로 확정합니다. 갈린 것만 근거를 들어 다투게 해서 비용을 아낍니다.</div>
+    <div><b>마지막은 코드와 사람</b>이름이 남았는지 같은 기계적 검사는 코드가 합니다. 끝까지 갈린 것은 사람이 봅니다.</div>
+  </div>
+</section>
+
+<section>
+  <h2 style="--c:var(--ok)"><span class="no">1</span>검색용 요약 글</h2>
+  <p class="q">카드를 검색하기 좋게 요약하면서 사실을 바꾸지 않았나?</p>
+  <div class="flow" style="--c:var(--ok)">
+    <div class="step"><span class="who">Sonnet</span><b>쓰기</b><p>전술노트의 METT-TC를 나라·부대·지명 없는 문장으로 바꿔 씁니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--bar)"><span class="who">Opus · Haiku (따로)</span><b>원문과 대조</b><p>빠진 것, 없던 것, 쪽 뒤바뀜, 남은 이름을 칸마다 봅니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--mid)"><span class="who">작성자 + 지적한 모델</span><b>토론</b><p>한쪽만 지적한 칸은 작성자가 원문을 인용해 받아들이거나 반박합니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--muted)"><span class="who">코드</span><b>점검</b><p>나라·군대 이름, 날짜, 영문이 남았는지 셉니다.</p></div>
+  </div>
+  <div class="nums">
+    <div class="num"><b>360칸</b><span>시범 30장 × 2쪽 × 6칸</span></div>
+    <div class="num"><b>32칸</b><span>두 검증자가 모두 지적 → 바로 고침</span></div>
+    <div class="num"><b>25 / 29</b><span>한쪽만 지적 → 토론에서 작성자가 받아들임</span></div>
+    <div class="num"><b>29 → 0</b><span>남은 나라·군대 이름 (첫 작성 → 검증 뒤)</span></div>
+  </div>
+  <p class="take" style="--c:var(--ok)">검증 없이 썼다면 이름이 29개 남았습니다. 검증자마다 잡는 오류도 달랐습니다. 쪽이 뒤바뀐 문장은 Opus만 찾았습니다.</p>
+</section>
+
+<section>
+  <h2 style="--c:var(--c4)"><span class="no">2</span>검색 시험의 정답</h2>
+  <p class="q">이 카드가 이 질문과 관련 있나? (0·1·2점, 1,559쌍)</p>
+  <div class="flow" style="--c:var(--c4)">
+    <div class="step"><span class="who">Claude · GPT (따로)</span><b>1라운드: 각자 판정</b><p>서로의 답을 보지 않고 1,559쌍 모두 매깁니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--mid)"><span class="who">Claude ↔ GPT</span><b>2라운드: 토론</b><p>갈린 쌍만. 상대 근거를 읽고 카드 문장을 인용해 반박하거나 바꿉니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--bar)"><span class="who">Gemini</span><b>3라운드: 심판</b><p>토론 뒤에도 갈린 쌍만 두 주장을 읽고 정합니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--muted)"><span class="who">사람</span><b>검토표</b><p>셋이 모두 다른 쌍과 무작위 표본을 직접 확인합니다.</p></div>
+  </div>
+  <p class="take" style="--c:var(--c4)">세 회사의 모델을 섞어서 한 회사 모델의 버릇이 정답에 스며드는 것을 막습니다. Gemini는 갈린 쌍에만 써서 비용을 줄입니다. 1라운드 일치도와 토론 뒤 일치도를 함께 보고합니다. <span class="prov">진행 중</span></p>
+</section>
+
+<section>
+  <h2 style="--c:var(--no)"><span class="no">3</span>검색 순위: 재순위</h2>
+  <p class="q">비슷한 사례가 정말 위로 올라오나?</p>
+  <div class="flow" style="--c:var(--no)">
+    <div class="step" style="--c:var(--bar)"><span class="who">임베딩</span><b>후보 30건</b><p>METT-TC와 7절 서술로 만든 벡터로 빠르게 고릅니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="who">빠른 모델</span><b>재순위</b><p>질문의 "알고 싶은 것"과 후보의 7절 전문을 읽고 0~10점을 매깁니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--c4)"><span class="who">2번 정답</span><b>채점</b><p>같은 29문항으로 네 방식을 비교합니다.</p></div>
+  </div>
+  <p style="margin-top:18px"><b>첫 10문항 결과</b> <span class="prov">잠정 · Claude 정답 기준</span></p>
+  <div class="barrow" style="--c:var(--muted)"><span class="lab">임베딩 순서 그대로</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="n">0.600</span></div>
+  <div class="barrow" style="--c:var(--bar)"><span class="lab">지금 웹앱(요약만 보고 판정)</span><div class="track"><div class="fill" style="width:63%"></div></div><span class="n">0.630</span></div>
+  <div class="barrow" style="--c:var(--ok)"><span class="lab"><b>재순위(7절 전문을 읽음)</b></span><div class="track"><div class="fill" style="width:82.8%"></div></div><span class="n"><b>0.828</b></span></div>
+  <p class="note">후보 30건 안에서 관련 있는 카드가 관련 없는 카드보다 위에 있을 확률(AUC)입니다. 0.5는 무작위, 1은 완벽입니다. 상위 10건 중 관련 있는 카드는 63/97 → 83/100이었습니다. 재순위 모델과 지금 정답을 만든 판정자가 같은 Claude 계열이라 점수가 부풀었을 수 있어, 2번의 세 모델 정답으로 다시 잽니다.</p>
+</section>
+
+<section>
+  <h2 style="--c:var(--mid)"><span class="no">₩</span>비용</h2>
+  <div style="overflow-x:auto"><table class="cmp">
+    <tr><th>일</th><th>누가</th><th>실제 비용</th></tr>
+    <tr><td>요약 글 쓰기·검증·토론 (시범 30장)</td><td>계정 Claude (Sonnet·Opus·Haiku)</td><td class="n">OpenRouter 요금 없음</td></tr>
+    <tr><td>정답 1라운드 GPT 판정</td><td>GPT-5.6 luna</td><td class="n">107줄에 $0.055</td></tr>
+    <tr><td>재순위</td><td>빠른 모델</td><td class="n">질문 1건 약 $0.012, 약 19초</td></tr>
+  </table></div>
+  <p class="note">정답 판정 전체와 토론·심판까지 합쳐 $3 안쪽으로 예상합니다 <span class="prov">추정</span></p>
+</section>
+
+<p style="margin-top:36px"><a href="card-verification.html">← 사례 카드는 어떻게 검증했나</a> · <a href="search-trials.html">유사 사례를 위로 올리기까지</a> · <a href="index.html">작업 기록</a></p>
+</main>
+<footer><div class="wrap">© 2026 김보나</div></footer>
+</body>
+</html>
