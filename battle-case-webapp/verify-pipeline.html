@@ -86,6 +86,7 @@
     <div class="num"><b>29 → 0</b><span>남은 나라·군대 이름 (첫 작성 → 검증 뒤)</span></div>
   </div>
   <p class="take" style="--c:var(--ok)">검증 없이 썼다면 이름이 29개 남았습니다. 검증자마다 잡는 오류도 달랐습니다. 쪽이 뒤바뀐 문장은 Opus만 찾았습니다.</p>
+  <p class="note">다만 검색은 나아지지 않았습니다. 시범 30장을 새 글로 바꿔 끼우자 검색 AUC가 0.698에서 0.690이 됐습니다. 그래서 나머지 866장으로 넓히지 않았습니다. 사실을 바로잡는 일과 검색을 잘 되게 하는 일은 다른 문제였습니다.</p>
 </section>
 
 <section>
@@ -100,7 +101,13 @@
     <div class="arrow">→</div>
     <div class="step" style="--c:var(--muted)"><span class="who">사람</span><b>검토표</b><p>셋이 모두 다른 쌍과 무작위 표본을 직접 확인합니다.</p></div>
   </div>
-  <p class="take" style="--c:var(--c4)">세 회사의 모델을 섞어서 한 회사 모델의 버릇이 정답에 스며드는 것을 막습니다. Gemini는 갈린 쌍에만 써서 비용을 줄입니다. 1라운드 일치도와 토론 뒤 일치도를 함께 보고합니다. <span class="prov">진행 중</span></p>
+  <div class="nums">
+    <div class="num"><b>54.6%</b><span>1라운드 일치 (카파 0.30). GPT가 더 후하게 줌</span></div>
+    <div class="num"><b>708쌍</b><span>갈려서 토론으로 감</span></div>
+    <div class="num"><b>87.6%</b><span>토론 뒤 일치 (카파 0.80). 두 모델이 서로 다가감</span></div>
+    <div class="num"><b>193 → 3</b><span>Gemini 심판으로 간 쌍 → 셋 다 다른 쌍</span></div>
+  </div>
+  <p class="take" style="--c:var(--c4)">세 회사의 모델을 섞어서 한 회사 모델의 버릇이 정답에 스며드는 것을 막습니다. 토론에서 Claude는 334쌍(주로 올림), GPT는 253쌍(주로 내림)을 바꿨습니다. 심판은 Claude 편 134쌍, GPT 편 56쌍이었습니다. 사람 검토표 58줄은 확인을 기다립니다.</p>
 </section>
 
 <section>
@@ -111,13 +118,13 @@
     <div class="arrow">→</div>
     <div class="step"><span class="who">빠른 모델</span><b>재순위</b><p>질문의 "알고 싶은 것"과 후보의 7절 전문을 읽고 0~10점을 매깁니다.</p></div>
     <div class="arrow">→</div>
-    <div class="step" style="--c:var(--c4)"><span class="who">2번 정답</span><b>채점</b><p>같은 29문항으로 네 방식을 비교합니다.</p></div>
+    <div class="step" style="--c:var(--c4)"><span class="who">2번 정답</span><b>채점</b><p>2번 정답으로 방식들을 비교합니다.</p></div>
   </div>
-  <p style="margin-top:18px"><b>첫 10문항 결과</b> <span class="prov">잠정 · Claude 정답 기준</span></p>
-  <div class="barrow" style="--c:var(--muted)"><span class="lab">임베딩 순서 그대로</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="n">0.600</span></div>
-  <div class="barrow" style="--c:var(--bar)"><span class="lab">지금 웹앱(요약만 보고 판정)</span><div class="track"><div class="fill" style="width:63%"></div></div><span class="n">0.630</span></div>
-  <div class="barrow" style="--c:var(--ok)"><span class="lab"><b>재순위(7절 전문을 읽음)</b></span><div class="track"><div class="fill" style="width:82.8%"></div></div><span class="n"><b>0.828</b></span></div>
-  <p class="note">후보 30건 안에서 관련 있는 카드가 관련 없는 카드보다 위에 있을 확률(AUC)입니다. 0.5는 무작위, 1은 완벽입니다. 상위 10건 중 관련 있는 카드는 63/97 → 83/100이었습니다. 재순위 모델과 지금 정답을 만든 판정자가 같은 Claude 계열이라 점수가 부풀었을 수 있어, 2번의 세 모델 정답으로 다시 잽니다.</p>
+  <p style="margin-top:18px"><b>결과</b> (토론으로 세운 정답, 27문항)</p>
+  <div class="barrow" style="--c:var(--muted)"><span class="lab">임베딩 순서 그대로</span><div class="track"><div class="fill" style="width:66.6%"></div></div><span class="n">0.666</span></div>
+  <div class="barrow" style="--c:var(--bar)"><span class="lab">지금 웹앱(요약만 보고 판정)</span><div class="track"><div class="fill" style="width:58.7%"></div></div><span class="n">0.587</span></div>
+  <div class="barrow" style="--c:var(--ok)"><span class="lab"><b>재순위(7절 전문을 읽음)</b></span><div class="track"><div class="fill" style="width:81.6%"></div></div><span class="n"><b>0.816</b></span></div>
+  <p class="note">후보 30건 안에서 관련 있는 카드가 관련 없는 카드보다 위에 있을 확률(AUC)입니다. 0.5는 무작위, 1은 완벽입니다. 상위 10건 중 관련 있는 카드는 248/300 → 270/300입니다. 재순위가 임베딩보다 높은 폭은 +0.149이고, 문항을 다시 뽑아 본 95% 구간은 +0.098 ~ +0.198이라 우연이 아닙니다. Claude만의 정답, GPT만의 정답으로 재도 재순위가 앞섰습니다. 지금 웹앱 방식은 임베딩 순서보다도 낮았습니다. 모든 후보가 관련 있는 3문항은 AUC를 잴 수 없어 뺐습니다.</p>
 </section>
 
 <section>
@@ -125,10 +132,13 @@
   <div style="overflow-x:auto"><table class="cmp">
     <tr><th>일</th><th>누가</th><th>실제 비용</th></tr>
     <tr><td>요약 글 쓰기·검증·토론 (시범 30장)</td><td>계정 Claude (Sonnet·Opus·Haiku)</td><td class="n">OpenRouter 요금 없음</td></tr>
-    <tr><td>정답 1라운드 GPT 판정</td><td>GPT-5.6 luna</td><td class="n">107줄에 $0.055</td></tr>
-    <tr><td>재순위</td><td>빠른 모델</td><td class="n">질문 1건 약 $0.012, 약 19초</td></tr>
+    <tr><td>정답 1라운드 판정 (1,760줄)</td><td>GPT-5.6 luna</td><td class="n">$0.608</td></tr>
+    <tr><td>정답 토론 Claude 반론 (708쌍)</td><td>계정 Claude (Opus)</td><td class="n">OpenRouter 요금 없음</td></tr>
+    <tr><td>정답 토론 GPT 반론 (708쌍)</td><td>GPT-5.6 luna</td><td class="n">$0.389</td></tr>
+    <tr><td>심판 (193쌍)</td><td>Gemini 3.8 flash</td><td class="n">$0.314</td></tr>
+    <tr><td>재순위 (30문항)</td><td>빠른 모델</td><td class="n">$0.433 · 질문 1건 약 $0.014, 약 18초</td></tr>
   </table></div>
-  <p class="note">정답 판정 전체와 토론·심판까지 합쳐 $3 안쪽으로 예상합니다 <span class="prov">추정</span></p>
+  <p class="note">앞선 시험 실행까지 합쳐 OpenRouter 누적 약 $2.10입니다(승인 상한 $15).</p>
 </section>
 
 <p style="margin-top:36px"><a href="card-verification.html">← 사례 카드는 어떻게 검증했나</a> · <a href="search-trials.html">유사 사례를 위로 올리기까지</a> · <a href="index.html">작업 기록</a></p>
