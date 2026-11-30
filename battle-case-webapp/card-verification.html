@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사례 카드 검증 과정</title>
+<meta name="description" content="유사 전투사례 웹앱의 사례 카드를 만들 때 거친 검증 단계: 독립 검증, 세 모델 판정과 다수결, 코드 대조, 사람 확인, 그리고 한계.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .viz{--ok:#00b894;--no:#ec4647;--mid:#f2a600;--bar:#257de0;--grid:#ecebe4}
+  @media (prefers-color-scheme: dark){.viz{--ok:#00a888;--no:#eb6263;--mid:#d28e05;--bar:#338ced;--grid:#2a2c28}}
+  .wide{max-width:1040px}
+  h2{margin-top:40px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 24px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s;margin:12px 0 8px;padding:0;list-style:none}
+  .flow li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--bar));border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.55;counter-increment:s}
+  .flow li b{display:block;margin-bottom:4px}
+  .flow li b::before{content:counter(s) ". ";color:var(--muted)}
+  .flow .who{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-top:6px;color:#fff;background:var(--c,var(--bar))}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.9rem}
+  table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+  table.cmp th{font-weight:600;color:var(--muted);font-size:.82rem}
+  table.cmp td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .scroll{overflow-x:auto}
+  @media (max-width:640px){.scroll table.cmp{min-width:600px}}
+  .vote{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+  .vote div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.88rem;text-align:center}
+  .vote div b{display:block;font-size:1rem;margin-bottom:4px}
+  @media (max-width:520px){.vote{grid-template-columns:1fr}}
+  ol.lessons{padding-left:20px;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html" class="logo">김보나</a><ul>
+<li><a href="../index.html#projects">프로젝트</a></li><li><a href="../courses/index.html">대학원 과목</a></li><li><a href="../macro-notes/index.html">투자노트</a></li>
+</ul></div></nav>
+<main class="wrap wide viz">
+<p class="crumb"><a href="../index.html">홈</a> / <a href="intro.html">유사 전투사례 분석 웹앱</a> / <a href="index.html">작업 기록</a> / 사례 카드 검증 과정</p>
+<header class="page">
+  <span class="eyebrow">설명 · 2026-11-30</span>
+  <h1>사례 카드는 어떻게 검증했나</h1>
+  <p class="lead">웹앱의 답은 모두 사례 카드에서 나옵니다. 그래서 카드 하나하나를 한 작업자의 말로 두지 않았습니다. 수집한 사람과 다른 사람이 출처를 다시 열어 대조하고, 서로 다른 모델 셋이 따로 판정해 다수결로 정하고, 인용과 숫자는 코드로 원문과 맞춰 봤습니다. 그 단계와 숫자, 그리고 아직 남은 한계를 정리합니다.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>866장</b><span>웹앱에 들어간 판정 완료 카드</span></div>
+  <div class="stat"><b>3모델 × 2명</b><span>요인·결과·출처 판정자. 서로의 답을 보지 않음</span></div>
+  <div class="stat"><b>512칸 정정</b><span>METT-TC 176장 독립 확인에서 원문과 다르게 적힌 칸</span></div>
+  <div class="stat"><b>0건</b><span>코드 대조에서 원문과 다른 인용 글자</span></div>
+</div>
+
+<section>
+  <h2>한 묶음이 거치는 단계</h2>
+  <p>카드는 15~45건씩 묶음으로 만듭니다. 묶음마다 아래 순서를 거칩니다.</p>
+  <ol class="flow">
+    <li style="--c:var(--bar)"><b>수집</b>출처를 찾아 숫자·인용·출처 번호를 적습니다. 숫자마다 누가 발표했는지(공격측·방어측·독립)도 적습니다.<br><span class="who">수집 작업자</span></li>
+    <li style="--c:var(--bar)"><b>병합</b>여러 작업자가 모은 것을 합치고, 같은 전투가 겹치지 않게 정리합니다.<br><span class="who">코드 + 사람 확인</span></li>
+    <li style="--c:var(--mid)"><b>독립 검증</b>수집하지 않은 작업자가 모든 출처를 다시 열어 숫자와 서술을 대조합니다. 확인·정정·삭제·확인 불가로 표시합니다.<br><span class="who">다른 작업자</span></li>
+    <li style="--c:var(--mid)"><b>인용 대조</b>카드의 인용 글자를 원문과 코드로 한 글자씩 맞춰 봅니다.<br><span class="who">코드</span></li>
+    <li style="--c:var(--ok)"><b>요인·결과 판정</b>26개 요인의 유리·불리, 작전 결과, 결정적 요인을 모델 셋 × 판정자 둘이 따로 매깁니다.<br><span class="who">Opus · Sonnet · Fable</span></li>
+    <li style="--c:var(--ok)"><b>다수결 집계</b>정해진 규칙으로 표를 모아 확정값만 카드에 넣습니다.<br><span class="who">코드</span></li>
+    <li style="--c:var(--muted)"><b>신뢰도 계산</b>출처 등급과 자료 신뢰도로 사례 신뢰도를 계산합니다.<br><span class="who">코드</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>1. 독립 검증: 만든 사람이 아닌 사람이 다시 연다</h2>
+  <p>카드를 만든 작업자는 자기가 쓴 내용을 맞다고 보기 쉽습니다. 그래서 검증은 늘 수집하지 않은 작업자가 맡았고, 출처를 모두 다시 열게 했습니다.</p>
+  <div class="scroll"><table class="cmp">
+    <tr><th>대상</th><th>무엇을 했나</th><th>결과</th></tr>
+    <tr><td>METT-TC 칸 (카드 176장)</td><td>한 모델이 칸을 채우고, 다른 모델이 칸마다 원문으로 확인</td><td class="num">정정 512칸 · 삭제 6칸</td></tr>
+    <tr><td>전투 양상 48건</td><td>두 작업자가 모으고, 다른 두 작업자가 출처를 모두 다시 열어 검증</td><td class="num">확인 21 · 정정 25 · 일부 확인 1 · 삭제 권고 1</td></tr>
+    <tr><td>인용 글자</td><td>카드 인용을 원문 글자와 코드로 대조</td><td class="num">불일치 0</td></tr>
+  </table></div>
+  <p class="note">정정된 칸은 주로 인용에 없는 날짜·부대를 덧붙인 것, 원문보다 단정적으로 쓴 것, 다른 단계의 내용을 섞은 것, 상대측 기록이라는 표시를 빠뜨린 것이었습니다.</p>
+</section>
+
+<section>
+  <h2>2. 세 모델 판정과 다수결</h2>
+  <p>요인 값(유리·불리·중립)이나 결과처럼 해석이 들어가는 칸은 한 판정자에게 맡기지 않았습니다. 처음에는 Opus 셋에 Sonnet 하나를 두었는데, 그러면 한 모델이 다수결을 좌우해 다른 모델을 둔 의미가 약해진다는 지적이 있었습니다. 그래서 모델마다 한 표가 되도록 바꿨습니다.</p>
+  <div class="vote">
+    <div><b>Claude Opus</b>판정자 2명<br>둘이 같으면 Opus의 한 표</div>
+    <div><b>Claude Sonnet</b>판정자 2명<br>둘이 같으면 Sonnet의 한 표</div>
+    <div><b>Claude Fable</b>판정자 2명<br>둘이 같으면 Fable의 한 표</div>
+  </div>
+  <div class="box">
+    <b>집계 규칙</b>
+    <ul class="plain">
+      <li>모델 안에서 두 판정자가 다르면 그 모델은 기권합니다.</li>
+      <li>세 모델 표 가운데 2개 이상이 같으면 확정합니다.</li>
+      <li>확정이 안 되면 사람이 이미 정한 값을 쓰고, 그것도 없으면 보수적인 값을 씁니다. 낮은 등급, 낮은 신뢰도, 한쪽 발표로 보는 쪽입니다. 이렇게 정한 값에는 표시를 남깁니다.</li>
+      <li>결정적 요인 표시도 여러 판정자가 지목해야 남습니다(전술노트 꼬리표는 3명 중 2명 이상).</li>
+    </ul>
+  </div>
+  <h3>모델 안 일치율 (출처 판정)</h3>
+  <p>판정자 둘이 같은 답을 낸 비율입니다. 앞은 출처 등급, 뒤는 자료 신뢰도입니다.</p>
+  <div class="scroll"><table class="cmp">
+    <tr><th>대상</th><th>Opus</th><th>Sonnet</th><th>Fable</th><th>확정 결과</th></tr>
+    <tr><td>예전 카드 출처 862개</td><td class="num">97.7 / 91.3%</td><td class="num">92.3 / 84.6%</td><td class="num">97.7 / 93.7%</td><td>다수결 확정 786 · 보수적 값 69 · 사람 7</td></tr>
+    <tr><td>전투 색인 문서 1,041개</td><td class="num">91.5 / 89.1%</td><td class="num">94.7 / 81.0%</td><td class="num">92.4 / 90.7%</td><td>다수결 확정 906 · 보수적 값 133 · 사람 2</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>3. 전술노트 꼬리표: 판정자 수를 줄여도 되는지 시험했다</h2>
+  <p>"모델마다 판정자를 한 명만 두면 안 되나?"라는 질문에 답하려고 카드 10장(254항목)으로 시험했습니다. 판정자 6명 가운데 모델마다 1명씩 고른 3명(8가지 조합)으로 다수결을 내면, 6명 확정값과 같은 항목이 245~248개였습니다. 그래서 전술노트 꼬리표는 모델마다 1명(3명)이 판정하고, 2명 이상 같으면 확정합니다. 셋이 모두 다르면 '판정 갈림'으로 둡니다. 판정에 드는 사용량은 절반으로 줄었습니다.</p>
+  <p class="note">일치율을 볼 때 주의한 점: 3명과 6명의 일치율을 처음에는 97.5%로 적었습니다. 그런데 둘 다 '판단 없음'인 칸이 대부분이라 부풀려진 값이었습니다. 값이 있는 칸만 세면 87.3%(261/299)입니다. 지금은 이 숫자를 씁니다.</p>
+</section>
+
+<section>
+  <h2>잘 안 된 것과 남은 한계</h2>
+  <ol class="lessons">
+    <li><b>결과를 가린 판정 시험은 결론을 내지 못했습니다.</b> 판정자가 결과를 알고 요인 값을 결과에 맞춰 매기는지 보려고, 결과를 지운 카드로 판정해 봤습니다. 그러나 지우지 못한 곳에 결과가 남아 있었습니다. 경과 서술 29장 중 21장, METT-TC 16장, 카드 이름 7장입니다. 그래서 이 시험으로는 판정자가 결과를 알았는지 잴 수 없었습니다. 지금은 요인 값을 "출처가 꼽은 요인", 곧 사후 해석으로만 쓰고 예측에는 쓰지 않습니다.</li>
+    <li><b>세 모델이 모두 Claude 계열입니다.</b> 같은 회사 모델이라 완전히 독립적인 판정자는 아닙니다. 그래서 사람 표본 검토로 보완해 왔습니다. 다른 회사 모델(GPT·Gemini)을 판정자로 넣는 일은 검색 시험의 정답을 다시 세울 때부터 시험합니다.</li>
+    <li><b>판정 갈림이 남습니다.</b> 셋이 모두 다른 항목은 확정하지 않고 '판정 갈림'으로 둡니다. 보고서와 그래프에는 확정값만 씁니다.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>카드 검증과 검색 정답 판정은 다른 일입니다</h2>
+  <div class="scroll"><table class="cmp">
+    <tr><th></th><th>카드 검증 (이 페이지)</th><th>검색 시험 정답 판정</th></tr>
+    <tr><td>묻는 것</td><td>이 카드의 숫자·서술·요인 값이 출처와 맞나</td><td>이 카드가 이 시험 질문과 관련 있나(0·1·2점)</td></tr>
+    <tr><td>쓰는 곳</td><td>웹앱 보고서·그래프의 근거</td><td>검색이 비슷한 사례를 위로 올리는지 재는 기준(AUC)</td></tr>
+    <tr><td>판정자</td><td>Claude 세 모델 × 2명, 다수결</td><td>지금까지 Claude 한 판정자. 다른 회사 모델을 더하고, 엇갈린 쌍은 토론으로 정하는 방식을 준비 중</td></tr>
+  </table></div>
+</section>
+
+<p class="note" style="margin-top:28px">숫자 근거: 사례 근거 저장소의 결정 기록(D3-024·025·067·076·084)과 작업 절차. 카드 본문과 인용은 이 페이지에 싣지 않았습니다.</p>
+<p style="margin-top:20px"><a href="search-trials.html">← 유사 사례를 위로 올리기까지: 시행착오</a> · <a href="index.html">작업 기록</a></p>
+</main>
+<footer><div class="wrap">© 2026 김보나</div></footer>
+</body>
+</html>
