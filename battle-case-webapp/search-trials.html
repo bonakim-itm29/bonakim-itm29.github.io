@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유사도 검색 시행착오</title>
+<meta name="description" content="유사 전투사례 웹앱에서 질문과 비슷한 전투사례를 위로 올리기 위해 시도한 것, 실패한 것, 바꾼 것을 날짜순으로 정리합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .viz{--ok:#00b894;--no:#ec4647;--mid:#f2a600;--bar:#257de0;--grid:#ecebe4}
+  @media (prefers-color-scheme: dark){.viz{--ok:#00a888;--no:#eb6263;--mid:#d28e05;--bar:#338ced;--grid:#2a2c28}}
+  .wide{max-width:1040px}
+  h2{margin-top:40px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 24px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  .tl{list-style:none;padding:0;margin:0;position:relative}
+  .tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl>li{position:relative;padding:0 0 22px 40px}
+  .tl>li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--c,var(--muted))}
+  .tl .d{font-size:.8rem;color:var(--muted);font-weight:600}
+  .tl h3{font-size:1.02rem;margin:2px 0 6px}
+  .tl .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.6}
+  .tl dl{display:grid;grid-template-columns:76px 1fr;gap:4px 10px;margin:0}
+  .tl dt{color:var(--muted);font-size:.84rem;padding-top:1px}
+  .tl dd{margin:0}
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;color:#fff;background:var(--c)}
+  @media (max-width:520px){.tl dl{grid-template-columns:1fr}.tl dt{padding-top:6px}}
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart text{font-family:inherit}
+  @media (max-width:640px){.chart{overflow-x:auto}.chart svg{min-width:720px}}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.9rem}
+  table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+  table.cmp th{font-weight:600;color:var(--muted);font-size:.82rem}
+  table.cmp td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .scroll{overflow-x:auto}
+  ol.lessons{padding-left:20px;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html" class="logo">김보나</a><ul>
+<li><a href="../index.html#projects">프로젝트</a></li><li><a href="../courses/index.html">대학원 과목</a></li><li><a href="../macro-notes/index.html">투자노트</a></li>
+</ul></div></nav>
+<main class="wrap wide viz">
+<p class="crumb"><a href="../index.html">홈</a> / <a href="intro.html">유사 전투사례 분석 웹앱</a> / <a href="index.html">작업 기록</a> / 유사도 검색 시행착오</p>
+<header class="page">
+  <span class="eyebrow">설명 · 2026-11-30</span>
+  <h1>유사 사례를 위로 올리기까지: 시행착오</h1>
+  <p class="lead">웹앱을 만들며 가장 어려웠던 일은 질문자가 적은 상황과 정말 비슷한 전투사례를 찾아 위로 올리는 것이었습니다. 처음에는 같은 전쟁의 사례끼리 몰려 나왔고, 지도를 또렷하게 만드는 방법은 오히려 검색을 나쁘게 했습니다. 시도한 것과 그 결과를 날짜순으로 정리합니다.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>0.550 → 0.690</b><span>시험 질문 29문항 검색 AUC (카드 요약문 → METT-TC + 7절 서술, 정답 1,078줄로 확정)</span></div>
+  <div class="stat"><b>76% → 28~57%</b><span>가까운 5장 중 같은 전쟁 (무작위 11%)</span></div>
+  <div class="stat"><b>8 → 29문항</b><span>정답이 있는 시험 질문 (판정 958줄)</span></div>
+  <div class="stat"><b>1,244개</b><span>세 모델이 따로 판정한 무기 이름 후보</span></div>
+</div>
+
+<section>
+  <h2>검색 정확도가 어떻게 바뀌었나</h2>
+  <p class="note">시험 질문 29문항, 정답 958줄로 같은 기준에서 다시 잰 값입니다(코사인 0.8 + 축 0.2, 질문 안 AUC). 0.5는 무작위, 1은 완벽입니다.</p>
+  <div class="chart">
+    <svg viewBox="0 0 900 330" role="img" aria-label="임베딩한 글별 검색 AUC 막대그래프. 골격 글 약 0.51, 카드 요약문 0.554, METT-TC 칸만 0.608, 전술 상황 글 0.619, 전술 상황 글과 카드 요약문 섞기 0.634, 전술 상황 글과 문제 글 잇기 0.660, METT-TC와 7절 서술 0.704">
+      <g font-size="13" fill="var(--text)">
+        <line x1="260" y1="10" x2="260" y2="300" stroke="var(--grid)"/>
+        <g stroke="var(--grid)"><line x1="420" y1="10" x2="420" y2="300"/><line x1="580" y1="10" x2="580" y2="300"/><line x1="740" y1="10" x2="740" y2="300"/></g>
+        <g fill="var(--muted)" font-size="11" text-anchor="middle"><text x="260" y="318">0.50</text><text x="420" y="318">0.60</text><text x="580" y="318">0.70</text><text x="740" y="318">0.80</text></g>
+        <!-- x = 260 + (v-0.5)*1600 -->
+        <text x="250" y="34" text-anchor="end">골격 글(지도용)</text><rect x="260" y="20" width="16" height="22" rx="3" fill="var(--no)"/><text x="284" y="36">약 0.51</text>
+        <text x="250" y="76" text-anchor="end">카드 요약문(지금 웹앱)</text><rect x="260" y="62" width="86" height="22" rx="3" fill="var(--muted)"/><text x="354" y="78">0.554</text>
+        <text x="250" y="118" text-anchor="end">METT-TC 칸만</text><rect x="260" y="104" width="173" height="22" rx="3" fill="var(--bar)" opacity=".55"/><text x="441" y="120">0.608</text>
+        <text x="250" y="160" text-anchor="end">전술 상황 글</text><rect x="260" y="146" width="190" height="22" rx="3" fill="var(--bar)" opacity=".65"/><text x="458" y="162">0.619</text>
+        <text x="250" y="202" text-anchor="end">전술 상황 + 카드 요약문</text><rect x="260" y="188" width="214" height="22" rx="3" fill="var(--bar)" opacity=".75"/><text x="482" y="204">0.634</text>
+        <text x="250" y="244" text-anchor="end">전술 상황 + 문제 글</text><rect x="260" y="230" width="256" height="22" rx="3" fill="var(--bar)" opacity=".85"/><text x="524" y="246">0.660</text>
+        <text x="250" y="286" text-anchor="end" font-weight="700">METT-TC + 7절 서술</text><rect x="260" y="272" width="326" height="22" rx="3" fill="var(--ok)"/><text x="594" y="288" font-weight="700">0.704</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>날짜순 기록</h2>
+  <ul class="tl">
+    <li style="--c:var(--mid)">
+      <span class="d">2026-11-14</span>
+      <h3>시험 질문 30개를 만들고 A·B 두 가지 요약문을 비교<span class="tag">작은 차이</span></h3>
+      <div class="card"><dl>
+        <dt>한 것</dt><dd>사용자가 직접 쓴 시험 질문 30개로, 카드 요약문 두 판(A: 상황 중심, B: A + 결과·요인)을 임베딩해 비교했습니다.</dd>
+        <dt>결과</dt><dd>처음엔 B가 조금 나아 보였지만, 질문별로 B 우세 5, A 우세 5, 같음 12였습니다. 차이 없음으로 읽었습니다.</dd>
+        <dt>배운 것</dt><dd>질문 몇 개의 작은 차이를 결론으로 삼지 않는다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--no)">
+      <span class="d">2026-11-14</span>
+      <h3>방어 질문이 "공격"으로 읽힘<span class="tag">실패 → 고침</span></h3>
+      <div class="card"><dl>
+        <dt>문제</dt><dd>"적이 … 공격하고 있다"는 문장 때문에 방어 질문 8개를 우리 쪽 공격으로 잘못 읽었습니다. 엉뚱한 쪽의 사례가 올라왔습니다.</dd>
+        <dt>바꾼 것</dt><dd>질문자가 "우리 입장"(공격·방어)을 직접 고르게 했습니다. 카드도 공격측·방어측 글을 따로 두고 같은 입장 쪽과 비교합니다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--no)">
+      <span class="d">2026-11-14 ~ 16</span>
+      <h3>유사도 기준이 아무것도 거르지 않음<span class="tag">실패 → 고침</span></h3>
+      <div class="card"><dl>
+        <dt>문제</dt><dd>사례가 없는 주제(예: 지하철 화학공격)에도 늘 10건이 나왔습니다.</dd>
+        <dt>바꾼 것</dt><dd>빠른 모델로 후보를 한 번 더 가리던 방식을, 임무·알고 싶은 문제·규모·적 위협·지형·시간·민간으로 나눈 항목별 유사도 기준으로 바꿨습니다. 질문 화면에 "알고 싶은 것" 칸을 넣었습니다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--mid)">
+      <span class="d">2026-11-22</span>
+      <h3>카드 벡터가 좁은 띠에 몰림<span class="tag">보정</span></h3>
+      <div class="card"><dl>
+        <dt>문제</dt><dd>카드끼리 평균 코사인이 0.54로, 어느 카드나 서로 꽤 비슷하게 나왔습니다. 점수 차이가 작아 순위가 흔들렸습니다.</dd>
+        <dt>바꾼 것</dt><dd>모든 카드의 평균 벡터를 빼고 비교했습니다(공통 성분 제거). 이후 모든 시험에 씁니다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--no)">
+      <span class="d">2026-11-29</span>
+      <h3>의미지도를 그려 보니 전쟁별로 뭉침<span class="tag">원인 발견</span></h3>
+      <div class="card"><dl>
+        <dt>문제</dt><dd>가까운 5장 중 같은 전쟁이 76%였습니다(무작위 11%). 9개 유형 중 4개가 한 전쟁이 95% 이상이었습니다. 요약문 맨 앞의 전투 이름·나라·날짜가 벡터를 끌고 간 것으로 보였습니다.</dd>
+        <dt>배운 것</dt><dd>검색 결과가 이상할 때는 지도를 그려 "무엇으로 묶이는지" 먼저 본다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--ok)">
+      <span class="d">2026-11-29</span>
+      <h3>고유명사를 뺀 "전술 상황 글"로 다시<span class="tag">개선</span></h3>
+      <div class="card"><dl>
+        <dt>한 것</dt><dd>전투 이름·나라·부대 번호·지명·날짜를 빼고 쪽별 METT 글을 새로 만들었습니다. 질문 앞에는 지시문 한 줄("비슷한 전술 상황의 과거 전투 사례를 찾는다")을 붙였습니다.</dd>
+        <dt>결과</dt><dd>같은 전쟁 이웃 76% → 44%. 묶음이 전쟁 단위에서 전술 유형 단위로 바뀌었습니다. 지시문만으로 AUC 0.737 → 0.789(8문항), 기존 요약문과 섞으면 0.826.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--no)">
+      <span class="d">2026-11-29</span>
+      <h3>지도를 또렷하게 하자 검색이 나빠짐<span class="tag">맞바뀜</span></h3>
+      <div class="card"><dl>
+        <dt>한 것</dt><dd>실루엣 0.25 이상을 목표로 글을 줄였습니다. 축 값 머리말만 남긴 판, 정해진 낱말 3~5개만 쓴 골격 글을 시험했습니다.</dd>
+        <dt>결과</dt><dd>골격 글은 실루엣 0.485로 또렷했지만 검색 AUC는 약 0.51(거의 무작위)이었습니다. 머리말만 남긴 판은 "사례 없는 질문" 가르기가 0.823 → 0.430으로 떨어졌습니다.</dd>
+        <dt>배운 것</dt><dd>글을 좁히면 같은 무리의 카드가 한 점에 겹쳐 지도는 깔끔해지지만, 그 안에서 맞는 사례를 고를 힘이 사라진다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--mid)">
+      <span class="d">2026-11-29 ~ 30</span>
+      <h3>정답이 모자라 비교가 흔들림<span class="tag">시험 보강</span></h3>
+      <div class="card"><dl>
+        <dt>문제</dt><dd>정답이 있는 질문이 8개뿐이었고, 새 판에서는 정답을 매기지 않은 카드가 상위 10건에 많이 올라왔습니다.</dd>
+        <dt>한 것</dt><dd>각 판의 상위 10건을 모아 774쌍을 같은 기준으로 새로 판정했습니다(질문과 같은 입장 쪽에서, 적 위협과 알고 싶은 것이 둘 다 주된 내용이면 강한 관련, 하나면 관련, 없으면 무관, 결과는 보지 않음). 정답 958줄, 29문항이 됐습니다.</dd>
+        <dt>결과</dt><dd>새로 판정한 카드가 모두 상위의 비슷한 후보라 숫자는 전반적으로 낮아졌지만, 판끼리의 순서는 그대로였습니다. 판정자가 한 명이라 사람의 표본 확인이 남아 있습니다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--mid)">
+      <span class="d">2026-11-30</span>
+      <h3>적 위협·요인만 담은 "문제 글"을 잇기<span class="tag">조금 개선</span></h3>
+      <div class="card"><dl>
+        <dt>한 것</dt><dd>적 성격·위협 수단과 출처가 꼽은 요인만 쓴 문제 글을 만들어 전술 상황 글과 반반 이었습니다.</dd>
+        <dt>결과</dt><dd>AUC 0.660으로 그때까지 가장 좋았습니다. 하지만 지도는 다시 전쟁별로 뭉쳤고(58%), 내용이 상황 글과 겹쳤습니다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--ok)">
+      <span class="d">2026-11-30</span>
+      <h3>METT-TC로 정리하고, "알고 싶은 것"과 맞는 카드 항목을 찾아 넣기<span class="tag">가장 좋음</span></h3>
+      <div class="card"><dl>
+        <dt>한 것</dt><dd>질문 칸을 METT-TC 이름으로 정리하고(아군 상황 → 가용 부대·전력, 원문의 제약은 "제한사항"), 문제 글은 따로 두지 않았습니다. "알고 싶은 것"을 "도움이 된 요인"으로 좁히지 않고 원문 의도대로 적었습니다. 전술노트 1~7절 가운데 알고 싶은 것과 가장 잘 맞는 항목을 낱말 겹침으로 비교해 7절 영향 요소 분석을 골랐습니다.</dd>
+        <dt>결과</dt><dd>AUC 0.704(잠정). 질문에서 알고 싶은 것을 빼면 0.580으로 떨어졌습니다.</dd>
+        <dt>배운 것</dt><dd>상황(METT-TC)만 비슷한 사례보다, 질문자가 알고 싶은 내용이 잘 녹아 있는 사례를 찾는 것이 중요하다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--mid)">
+      <span class="d">2026-11-30</span>
+      <h3>무기 이름을 상위 전력 범주로, 세 모델로 교차검증<span class="tag">정리</span></h3>
+      <div class="card"><dl>
+        <dt>한 것</dt><dd>7절 글의 무기 이름 후보 1,244개를 세 모델(Haiku·Sonnet·Opus)이 서로 보지 않고 따로 판정했습니다. 2개 모델 이상이 같은 범주를 고른 것만 바꿨습니다(330개, 예: T-34 → 중형 전차, S-300 → 장거리 지대공미사일). 나라 이름은 아군·적으로 바꿨습니다.</dd>
+        <dt>결과</dt><dd>셋 일치 1,171, 둘 일치 65, 셋 다 다름 8. 검색 점수 변화는 +0.002로 거의 같았지만, 글에 고유명사가 남지 않게 됐습니다.</dd>
+      </dl></div>
+    </li>
+    <li style="--c:var(--ok)">
+      <span class="d">2026-11-30</span>
+      <h3>지도와 검색을 나누기로<span class="tag">결정</span></h3>
+      <div class="card"><dl>
+        <dt>확인</dt><dd>METT-TC 칸을 하나씩 따로 임베딩해도 실루엣은 0.09~0.11이었습니다. 서술 글로는 어느 칸이든 무리가 또렷하게 갈리지 않았습니다.</dd>
+        <dt>정함</dt><dd>검색은 METT-TC + 7절 서술 글, 군집(지도)은 골격 글. <a href="cluster-vs-search.html">두 과정의 차이 보기</a></dd>
+      </dl></div>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>시행착오에서 배운 것</h2>
+  <ol class="lessons">
+    <li><b>무엇으로 묶이는지 먼저 본다.</b> 검색이 이상하면 의미지도를 그려 전쟁 이름이나 날짜처럼 엉뚱한 것으로 묶이지 않는지 확인합니다.</li>
+    <li><b>지도가 또렷하다고 검색이 좋아지지 않는다.</b> 실루엣과 검색 정확도는 다른 것을 잽니다. 지도는 점검과 둘러보기에, 검색 신뢰도는 시험 질문 정답으로 판단합니다.</li>
+    <li><b>질문자가 알고 싶은 것을 살린다.</b> 상황이 비슷한 사례보다 알고 싶은 문제가 잘 드러난 사례가 쓸모 있습니다. 질문 글에서 알고 싶은 것을 빼자 정확도가 크게 떨어졌습니다.</li>
+    <li><b>정답을 먼저 늘린다.</b> 질문 8개로는 판끼리 차이를 믿기 어려웠습니다. 새 판마다 상위에 새로 오른 카드를 같은 기준으로 판정해야 비교가 공정합니다.</li>
+    <li><b>고칠 때는 여러 눈으로 본다.</b> 무기 이름처럼 틀리기 쉬운 변환은 세 모델이 따로 판정해 두 모델 이상 일치한 것만 씁니다.</li>
+  </ol>
+  <h3 style="font-size:1rem;margin:28px 0 8px">남은 일</h3>
+  <ul class="plain">
+    <li>2026-11-30 덧붙임: METT-TC + 7절 판의 상위 10건 중 판정하지 않았던 120쌍을 판정해 정답을 1,078줄로 늘렸고, 다시 잰 AUC는 0.690(지금 웹앱 0.550)입니다. 위 그래프는 958줄 기준 값입니다.</li>
+    <li>판정자가 한 명이라, 사람이 표본을 확인합니다.</li>
+    <li>웹앱 검색에 반영할지는 그 뒤에 정합니다.</li>
+  </ul>
+</section>
+
+<p style="margin-top:32px"><a href="cluster-vs-search.html">← 군집화와 검색 임베딩은 어떻게 다른가</a> · <a href="index.html">작업 기록</a></p>
+</main>
+<footer><div class="wrap">© 2026 김보나</div></footer>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>군집화와 검색 임베딩</title>
+<meta name="description" content="유사 전투사례 웹앱에서 의미지도(군집화)와 유사 사례 검색이 왜 서로 다른 글로 임베딩하는지, 두 과정을 단계별로 비교합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .viz{--cl:#00b894;--se:#257de0;--grid:#ecebe4;--dim:#d9d8d1}
+  @media (prefers-color-scheme: dark){.viz{--cl:#00a888;--se:#338ced;--grid:#2a2c28;--dim:#33352f}}
+  .wide{max-width:1040px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 8px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  .lane{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:4px solid var(--c)}
+  .lane h3{font-size:1.05rem;margin:0 0 2px;color:var(--c)}
+  .lane .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+  .lane ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+  .lane li{counter-increment:s;position:relative;padding:10px 12px 10px 42px;border:1px solid var(--line);border-radius:10px;font-size:.92rem;line-height:1.55}
+  .lane li::before{content:counter(s);position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .lane li b{display:block}
+  .lane li span{color:var(--muted);font-size:.86rem}
+  pre.ex{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.5;margin:6px 0 0;font-family:inherit;color:var(--text)}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.9rem}
+  table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+  table.cmp th{font-weight:600;color:var(--muted);font-size:.82rem}
+  table.cmp td:first-child{font-weight:600;white-space:nowrap}
+  table.cmp td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .scroll{overflow-x:auto}
+  .pic{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .pic svg{display:block;width:100%;height:auto}
+  .pic text{font-family:inherit}
+  @media (max-width:640px){.pic>svg{min-width:640px}.pic{overflow-x:auto}}
+  .cap{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.88rem;color:var(--muted);margin-top:8px}
+  @media (max-width:640px){.cap{grid-template-columns:1fr}}
+  .key{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:8px 0}
+  .key b{color:var(--accent)}
+  h2{margin-top:40px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html" class="logo">김보나</a><ul>
+<li><a href="../index.html#projects">프로젝트</a></li><li><a href="../courses/index.html">대학원 과목</a></li><li><a href="../macro-notes/index.html">투자노트</a></li>
+</ul></div></nav>
+<main class="wrap wide viz">
+<p class="crumb"><a href="../index.html">홈</a> / <a href="intro.html">유사 전투사례 분석 웹앱</a> / <a href="index.html">작업 기록</a> / 군집화와 검색 임베딩</p>
+<header class="page">
+  <span class="eyebrow">설명 · 2026-11-30</span>
+  <h1>군집화와 검색 임베딩은 어떻게 다른가</h1>
+  <p class="lead">같은 임베딩 모델을 쓰지만, 의미지도(군집화)와 유사 사례 검색에는 서로 다른 글을 넣기로 했습니다. 지도는 정해진 낱말 몇 개로 쓴 <b>골격 글</b>로, 검색은 METT-TC 여섯 칸과 전술노트 영향 요소 분석을 담은 <b>서술 글</b>로 합니다. 이 페이지는 두 과정이 무엇을 재고 어떻게 다른지 단계별로 보여 줍니다.</p>
+</header>
+
+<section>
+  <h2>한 줄로 말하면</h2>
+  <div class="key">
+    <p><b>군집화</b>는 "카드 전체가 몇 덩어리로 또렷이 나뉘는가"를 봅니다. 질문은 없습니다. <b>검색</b>은 "이 질문에 맞는 사례를 위로 올리는가"만 봅니다. 덩어리가 흐려도 질문 근처만 정확하면 됩니다. 그래서 잘하는 글이 서로 다릅니다.</p>
+  </div>
+  <div class="pic">
+    <svg viewBox="0 0 960 300" role="img" aria-label="왼쪽은 점들이 네 덩어리로 나뉜 군집화 그림, 오른쪽은 질문 점 하나와 가장 가까운 점 다섯 개를 잇는 검색 그림">
+      <g>
+        <text x="20" y="28" font-size="16" font-weight="700" fill="var(--cl)">군집화: 전체를 덩어리로</text>
+        <g fill="var(--cl)" opacity=".85">
+          <circle cx="90" cy="100" r="6"/><circle cx="110" cy="85" r="6"/><circle cx="75" cy="120" r="6"/><circle cx="120" cy="115" r="6"/><circle cx="98" cy="128" r="6"/>
+          <circle cx="330" cy="90" r="6"/><circle cx="350" cy="110" r="6"/><circle cx="318" cy="118" r="6"/><circle cx="345" cy="78" r="6"/><circle cx="362" cy="96" r="6"/>
+          <circle cx="110" cy="230" r="6"/><circle cx="90" cy="250" r="6"/><circle cx="130" cy="248" r="6"/><circle cx="112" cy="262" r="6"/><circle cx="140" cy="226" r="6"/>
+          <circle cx="330" cy="235" r="6"/><circle cx="350" cy="255" r="6"/><circle cx="312" cy="252" r="6"/><circle cx="345" cy="222" r="6"/><circle cx="362" cy="244" r="6"/>
+        </g>
+        <g fill="none" stroke="var(--cl)" stroke-dasharray="5 4" stroke-width="1.5">
+          <ellipse cx="100" cy="107" rx="48" ry="40"/><ellipse cx="340" cy="98" rx="46" ry="38"/><ellipse cx="116" cy="244" rx="48" ry="38"/><ellipse cx="338" cy="240" rx="48" ry="38"/>
+        </g>
+        <g font-size="12" fill="var(--muted)" text-anchor="middle"><text x="100" y="168">산악·고지</text><text x="340" y="156">시가지</text><text x="116" y="298">해안·하천</text><text x="338" y="294">개활지</text></g>
+      </g>
+      <line x1="480" y1="20" x2="480" y2="290" stroke="var(--line)"/>
+      <g>
+        <text x="510" y="28" font-size="16" font-weight="700" fill="var(--se)">검색: 질문 근처만 정확하게</text>
+        <g fill="var(--dim)">
+          <circle cx="560" cy="90" r="6"/><circle cx="600" cy="250" r="6"/><circle cx="880" cy="80" r="6"/><circle cx="900" cy="230" r="6"/><circle cx="650" cy="70" r="6"/><circle cx="820" cy="270" r="6"/><circle cx="540" cy="200" r="6"/><circle cx="910" cy="150" r="6"/><circle cx="700" cy="275" r="6"/><circle cx="860" cy="120" r="6"/>
+        </g>
+        <g stroke="var(--se)" stroke-width="1.5"><line x1="730" y1="160" x2="690" y2="130"/><line x1="730" y1="160" x2="775" y2="135"/><line x1="730" y1="160" x2="700" y2="200"/><line x1="730" y1="160" x2="770" y2="195"/><line x1="730" y1="160" x2="742" y2="108"/></g>
+        <g fill="var(--se)"><circle cx="690" cy="130" r="6"/><circle cx="775" cy="135" r="6"/><circle cx="700" cy="200" r="6"/><circle cx="770" cy="195" r="6"/><circle cx="742" cy="108" r="6"/></g>
+        <rect x="720" y="150" width="20" height="20" rx="4" fill="var(--text)"/>
+        <text x="730" y="232" font-size="12" fill="var(--muted)" text-anchor="middle">■ 질문, ● 가까운 사례 5건</text>
+      </g>
+    </svg>
+    <div class="cap">
+      <p>골격 글은 "산악·고지", "도하"처럼 정해진 낱말 몇 개라, 같은 낱말을 가진 카드가 한 점에 겹치듯 모입니다. 덩어리는 또렷하지만 같은 덩어리 안의 카드끼리 구별할 정보가 거의 없습니다.</p>
+      <p>서술 글은 사례마다 표현이 달라 전체로는 넓게 흩어집니다(덩어리가 흐림). 대신 질문이 묻는 적 위협과 알고 싶은 문제가 비슷한 사례를 가려낼 정보가 많습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>두 과정을 단계별로</h2>
+  <div class="two">
+    <div class="lane" style="--c:var(--cl)">
+      <h3>군집화(의미지도)</h3>
+      <p class="sub">카드끼리만 비교합니다. 질문이 없습니다.</p>
+      <ol>
+        <li><b>골격 글 만들기</b><span>카드 쪽(공격측·방어측)마다 정해진 낱말만 적습니다. 두 모델이 일치한 값만 씁니다(우리 입장, 작전 유형 1개, 특수 상황 2개까지, 기동 형태, 첫 지형). 글자 수 중간값은 37자입니다.</span>
+          <pre class="ex">우리 입장: 방어.
+작전 유형: 방어(세부 없음).
+지형: 산악·구릉.</pre></li>
+        <li><b>임베딩</b><span>지시문 없이 그대로 4,096차원 벡터로 바꿉니다.</span></li>
+        <li><b>카드 하나 = 점 하나</b><span>공격측·방어측 벡터를 합치고, 모든 카드의 평균 벡터를 뺍니다(공통 성분 제거).</span></li>
+        <li><b>k-means로 묶기</b><span>k=2~30으로 묶어 보고 실루엣 계수가 가장 높은 k를 고릅니다. 골격 글은 k=4에서 0.485였습니다.</span></li>
+        <li><b>2차원 지도</b><span>UMAP으로 자리를 잡아 보여 줍니다. 위치는 보여 주기용이고, 묶음은 4,096차원에서 정합니다.</span></li>
+        <li><b>무리 이름 붙이기</b><span>무리마다 많이 나온 지형·작전 유형·분쟁을 세어 사람이 이름을 붙입니다(예: 산악·고지 전투, 시가지·도시 전투).</span></li>
+      </ol>
+    </div>
+    <div class="lane" style="--c:var(--se)">
+      <h3>검색(유사 사례 찾기)</h3>
+      <p class="sub">질문 하나와 카드를 비교합니다.</p>
+      <ol>
+        <li><b>질문 글</b><span>질문자가 칸별로 적은 내용을 같은 틀로 잇고, 앞에 검색 지시문을 붙입니다.</span>
+          <pre class="ex">Instruct: 주어진 작전 상황(METT-TC)과 알고 싶은 문제가 잘 드러난 과거 전투 사례를 찾는다
+우리 입장: 방어.
+임무(M) / 적 상황(E) / 지형·기상(T) /
+가용 부대·전력(T) / 가용 시간(T) / 민간 고려(C)
+제한사항: 제한된 방공 및 전자전 자산.
+알고 싶은 것: 지휘체계와 핵심 화력자산의 생존성을 높이고 …</pre></li>
+        <li><b>카드 글</b><span>카드 쪽마다 METT-TC 여섯 칸 + 전술노트 7절 영향 요소 분석(요소 이름·유리/불리·설명)을 씁니다. 전투 이름·지명·날짜는 빼고, 무기 이름은 상위 전력 범주(예: 중형 전차, 단거리 지대공미사일)로, 나라 이름은 아군·적으로 바꿉니다. 글자 수 중간값은 약 1,500자입니다.</span></li>
+        <li><b>임베딩</b><span>질문은 지시문과 함께, 카드는 그대로 같은 모델로 벡터를 만듭니다.</span></li>
+        <li><b>같은 입장 쪽과 비교</b><span>방어 질문이면 카드의 방어측 벡터와 코사인을 잽니다(평균 뺀 코사인).</span></li>
+        <li><b>점수 섞기와 순위</b><span>코사인 80% + 축 값 일치(작전 유형·적 위협 등) 20%. 같은 전투는 한 건으로 묶어 상위 10건을 냅니다.</span></li>
+        <li><b>정답으로 재기</b><span>시험 질문 29문항에 사람이 매긴 정답(관련/무관)으로, 관련 사례가 무관 사례보다 위에 오는 정도(AUC)를 잽니다.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>무엇이 다른가</h2>
+  <div class="scroll"><table class="cmp">
+    <tr><th></th><th>군집화(의미지도)</th><th>검색(유사 사례)</th></tr>
+    <tr><td>묻는 것</td><td>카드 전체가 몇 덩어리로 나뉘나</td><td>이 질문에 맞는 카드가 위에 오나</td></tr>
+    <tr><td>질문</td><td>없음</td><td>있음(지시문 + METT-TC + 알고 싶은 것)</td></tr>
+    <tr><td>넣는 글</td><td>골격 글(정해진 낱말 3~5개)</td><td>METT-TC 여섯 칸 + 7절 영향 요소 분석(서술)</td></tr>
+    <tr><td>잘 됐는지 재는 법</td><td>실루엣 계수(1에 가까울수록 또렷), 같은 분쟁끼리 몰리는 비율</td><td>질문 안 AUC(1이면 완벽, 0.5면 무작위), 상위 10건 중 관련 수</td></tr>
+    <tr><td>좋은 글의 성질</td><td>사례마다 같은 낱말을 쓴다(표현 차이가 작다)</td><td>질문이 묻는 위협·문제를 자세히 담는다(정보가 많다)</td></tr>
+    <tr><td>쓰는 곳</td><td>"우리 카드에 어떤 지형·작전 유형의 사례가 얼마나 있나" 둘러보기</td><td>웹앱에서 질문에 맞는 사례 찾기</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>같은 글로 두 가지를 다 잴 때</h2>
+  <p class="note">전투 657건(상위 카드), 실루엣은 k≥4에서 가장 높은 값, AUC는 시험 질문 29문항(코사인 0.8 + 축 0.2). 굵은 칸이 고른 것입니다.</p>
+  <div class="scroll"><table class="cmp">
+    <tr><th>임베딩한 글</th><th>지도 실루엣</th><th>같은 분쟁 이웃</th><th>검색 AUC</th></tr>
+    <tr><td>카드 요약문(지금 웹앱)</td><td class="num">0.144</td><td class="num">76%</td><td class="num">0.554</td></tr>
+    <tr><td><b>골격 글</b></td><td class="num"><b>0.485</b></td><td class="num">28%</td><td class="num">약 0.51</td></tr>
+    <tr><td>METT-TC 칸만</td><td class="num">0.125</td><td class="num">43%</td><td class="num">0.608</td></tr>
+    <tr><td><b>METT-TC + 7절 서술</b></td><td class="num">0.121</td><td class="num">57%</td><td class="num"><b>0.704</b></td></tr>
+  </table></div>
+  <ul class="plain" style="margin-top:12px">
+    <li>METT-TC 칸을 하나씩 따로 임베딩해도 실루엣은 0.09~0.11이었습니다. 서술 글은 어느 칸이든 무리가 또렷하게 갈리지 않았습니다.</li>
+    <li>검색 AUC 0.704는 새로 위에 오른 카드 중 아직 판정하지 않은 것이 있어 잠정 값입니다.</li>
+    <li>지도와 검색에 다른 글을 쓰는 것은 흔한 방식입니다. 쇼핑몰이 분류 칸으로 둘러보게 하고 검색창은 뜻으로 찾는 것과 같습니다.</li>
+  </ul>
+</section>
+
+<p style="margin-top:32px"><a href="search-trials.html">유사 사례를 위로 올리기까지: 시행착오 →</a></p>
+</main>
+<footer><div class="wrap">© 2026 김보나</div></footer>
+</body>
+</html>
