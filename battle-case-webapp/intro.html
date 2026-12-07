@@ -110,7 +110,7 @@
   <div class="body c21" style="flex:0 0 auto">
     <div class="body c2" style="align-items:stretch">
       <div class="box before"><span class="lab">지금까지</span><h3>참모가 직접 찾는다</h3><ul><li>검색어에 따라 찾는 사례가 달라짐</li><li>긴 전사 원문을 읽고 요약하는 데 시간</li><li>숫자·인용의 출처를 다시 확인하기 어려움</li></ul></div>
-      <div class="box after"><span class="lab">웹앱</span><h3>상황을 적으면 사례가 온다</h3><ul><li>입장과 METT-TC 칸을 채움</li><li>비슷한 사례 최대 10건과 보고서</li><li>문장마다 출처, 숫자는 코드가 계산</li></ul></div>
+      <div class="box after"><span class="lab">웹앱</span><h3>상황을 적으면 사례가 온다</h3><ul><li>입장과 METT-TC 칸을 채움</li><li>비슷한 사례 최대 10건, 보고서(선택), 고른 사례에 묻는 챗봇</li><li>문장마다 출처, 숫자는 코드가 계산</li></ul></div>
     </div>
     <div class="body c2">
       <div class="box stat"><div class="big">657<small>건</small></div><span>전투 (카드 866장)</span></div>
@@ -171,22 +171,22 @@
     <div class="ar">→</div>
     <div class="box"><span class="who w-code">코드</span><h3>④ 분석</h3><p>출처가 꼽은 유리·불리 요인을 "N건 중 k건"으로</p></div>
     <div class="ar">→</div>
-    <div class="box"><span class="who w-model">주 모델</span><h3>⑤ 보고서 글</h3><p>Ⅰ 상황 비교 ~ Ⅴ 적용 시 주의</p></div>
+    <div class="box"><span class="who w-model">무료 모델</span><h3>⑤ 보고서 글</h3><p>누를 때만. Ⅰ~Ⅴ 서술형 문단</p></div>
     <div class="ar">→</div>
     <div class="box"><span class="who w-code">코드</span><h3>⑥ 사후 검증</h3><p>숫자·인용을 카드와 대조, 예측 표현 문장 제거</p></div>
   </div>
   <div class="body c2" style="flex:0 0 auto">
-    <div class="box"><span class="lab">모델이 하는 일</span><ul><li>질문 의도 읽기, 후보 사례의 쓸모 매기기</li><li>사례를 근거로 보고서 문장 쓰기(문장마다 출처)</li></ul></div>
-    <div class="box"><span class="lab">코드가 하는 일 (모델이 바꿀 수 없음)</span><ul><li>보안 점검, 남기는 기준(5점)과 순위</li><li>건수·비율 계산, 숫자·인용 대조, 예측 표현 제거</li></ul></div>
+    <div class="box"><span class="lab">모델이 하는 일</span><ul><li>질문 의도 읽기, 후보 사례의 쓸모 매기기</li><li>사례를 근거로 보고서 문장 쓰기(문장마다 출처)</li><li>고른 사례에 대한 질문에 원문을 인용해 답하기(챗봇)</li></ul></div>
+    <div class="box"><span class="lab">코드가 하는 일 (모델이 바꿀 수 없음)</span><ul><li>보안 점검, 남기는 기준(5점)과 순위</li><li>건수·비율 계산, 숫자·인용 대조, 예측 표현 제거</li><li>챗봇 답의 인용·숫자가 원문에 없으면 그 문장을 뺌</li></ul></div>
   </div>
   <div class="body c4" style="flex:0 0 auto;grid-template-columns:repeat(5,1fr)">
-    <div class="box"><span class="lab">보고서 Ⅰ</span><h3>사례 설명과 상황 비교</h3><p>질문과 사례의 METT-TC를 나란히</p></div>
+    <div class="box"><span class="lab">보고서 Ⅰ</span><h3>사례 구성과 상황 비교</h3><p>찾은 사례의 구성, 질문과 사례의 METT-TC</p></div>
     <div class="box"><span class="lab">Ⅱ</span><h3>결과 분포</h3><p>우리 입장 쪽 결과 건수</p></div>
     <div class="box"><span class="lab">Ⅲ</span><h3>승패 영향 요인</h3><p>출처가 꼽은 유리·불리 "N건 중 k건"</p></div>
-    <div class="box"><span class="lab">Ⅳ</span><h3>사례별 경과와 요인</h3><p>결정적이라고 본 요인</p></div>
+    <div class="box"><span class="lab">Ⅳ</span><h3>관련 사례 종합 분석</h3><p>사례 전체를 가로지르는 양상</p></div>
     <div class="box"><span class="lab">Ⅴ</span><h3>적용 시 주의사항</h3><p>지금 상황에 옮길 때의 한계</p></div>
   </div>
-  <p class="note">Next.js · OpenRouter · Vercel. 허가된 사용자만 로그인. 결과는 한글 파일(HWPX)로 내려받기. ③ 재순위는 2026-11-30 결정(D-104), 2026-12-01 배포.</p>
+  <p class="note">Next.js · OpenRouter · Vercel. 허가된 사용자만 로그인. 결과는 한글 파일(HWPX)로 내려받기. ③ 재순위는 2026-11-30 결정(D-104), 2026-12-01 배포. 보고서 글·챗봇 답은 무료 모델(D-109·D-114).</p>
 </section>
 
 <!-- 4 군집화 -->
@@ -308,19 +308,19 @@
 
 <!-- 9 시연 -->
 <section class="slide" data-t="MVP 시연">
-  <div class="hd"><span class="no">9 · MVP 시연</span><h1>질문 하나로 보고서까지</h1></div>
+  <div class="hd"><span class="no">9 · MVP 시연</span><h1>질문 하나로 사례·보고서·챗봇까지</h1></div>
   <div class="body c21">
     <div class="demo">
       <div class="box"><div><h3>모범 질문 고르기: "산악 고지 방어 (드론·포병)"</h3><p>입장 = 방어. 임무·적 상황·지형·가용 부대·시간·민간·제한사항·알고 싶은 것 칸이 채워짐</p></div></div>
       <div class="box"><div><h3>보안 점검과 검색</h3><p>실제 부대 번호·좌표를 넣으면 막히는 것도 함께 보여 줌</p></div></div>
       <div class="box"><div><h3>관련 사례 목록</h3><p>사례마다 "알고 싶은 문제에 쓸모 N/10"과 이유. 뺀 사례도 이유와 함께</p></div></div>
-      <div class="box"><div><h3>보고서 Ⅰ~Ⅴ</h3><p>질문 상황과 사례 METT-TC 비교, 결과 분포, 유리·불리 요인 "N건 중 k건", 사례별 경과, 적용 시 주의</p></div></div>
-      <div class="box"><div><h3>근거 확인과 내려받기</h3><p>문장의 출처 번호 → 원문 패널, 사례 전술노트, 한글 파일(HWPX)</p></div></div>
+      <div class="box"><div><h3>보고서 Ⅰ~Ⅴ (선택)</h3><p>서술형 문단: 사례 구성과 상황 비교, 결과 분포, 유리·불리 요인 "N건 중 k건", 관련 사례 종합 분석, 적용 시 주의</p></div></div>
+      <div class="box"><div><h3>근거 확인·내려받기·챗봇</h3><p>출처 번호 → 원문 패널, 전술노트, 한글 파일(HWPX). 「이 사례들에 대해 묻기」로 챗봇이 원문을 인용해 답함</p></div></div>
     </div>
     <div class="box" style="justify-content:space-between">
       <div><span class="lab">시연 주소</span><h3 style="font-size:1.15rem;margin-top:4px">mil-webapp.vercel.app</h3><p>허가된 사용자만 로그인</p></div>
       <div class="btns"><a class="btn primary" href="https://mil-webapp.vercel.app" target="_blank" rel="noopener">웹앱 열기 ↗</a></div>
-      <div><span class="lab">보여 줄 점</span><ul><li>숫자가 코드 계산이라 문장과 표가 맞는다</li><li>예측·추천 문장은 나오지 않는다</li><li>출처 번호를 누르면 근거 문장과 원문 위치가 열린다</li></ul></div>
+      <div><span class="lab">보여 줄 점</span><ul><li>숫자가 코드 계산이라 문장과 표가 맞는다</li><li>예측·추천 문장은 나오지 않는다</li><li>출처 번호를 누르면 근거 문장과 원문 위치가 열린다</li><li>챗봇은 근거가 없는 질문에 모른다고 답한다</li></ul></div>
     </div>
   </div>
 </section>
@@ -334,12 +334,13 @@
       <li>요인 값은 출처가 꼽은 사후 해석. 예측에는 쓰지 않음</li>
       <li>공개 자료뿐이라 최근 전쟁·소부대 사례가 적음 (대대 이하 109건)</li>
       <li>재순위로 질문당 약 18초, 약 $0.014가 더 듦</li>
-      <li>저작권: 남은 출처 처리와 법률 확인 대기</li></ul></div>
+      <li>저작권: 남은 출처 처리와 법률 확인 대기</li>
+      <li>보고서·챗봇 답은 무료 모델: 하루 사용 한도가 있고, 긴 자료에서 형식을 지키는지는 운영에서 아직 재지 않음</li></ul></div>
     <div class="box after"><span class="lab">향후 계획</span><ul>
       <li>사람 검토 결과로 정답 신뢰도 확인, 시험 질문 늘리기</li>
       <li>재순위 배포 뒤 실제 질문(로그)으로 다시 점검</li>
       <li>카드 추가 때 같은 순서로 검증·임베딩·시험 (절차 문서화)</li>
-      <li>카드와 공공 원문을 근거로 답하는 전투사례 챗봇(RAG)</li>
+      <li>챗봇(RAG) 답 품질을 실제 질문으로 재기 (무료 모델 비교)</li>
       <li>결과를 가린 판정 시험을 다시 설계</li></ul></div>
   </div>
 </section>
