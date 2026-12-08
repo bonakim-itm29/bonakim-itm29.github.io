@@ -209,18 +209,18 @@
 
 <!-- 5 신뢰도 -->
 <section class="slide" data-t="신뢰도">
-  <div class="hd"><span class="no">5 · 신뢰도 개선 방법</span><h1>만든 사람이 아닌 사람, 한 모델이 아닌 세 모델, 마지막은 코드</h1></div>
+  <div class="hd"><span class="no">5 · 멀티 에이전트 성과</span><h1>다른 모델이 검증하자 오류가 고쳐지고, 판정이 모였다</h1></div>
   <div class="body c2" style="flex:0 0 auto">
     <div class="box before"><span class="lab">한 작업자에게 맡기면</span><ul><li>자기가 쓴 내용을 맞다고 보기 쉽다</li><li>해석이 들어간 칸(유리·불리, 결과)이 한 판단에 좌우된다</li><li>인용이 원문과 조금씩 달라져도 모른다</li></ul></div>
-    <div class="box after"><span class="lab">그래서 이렇게 했다</span><ul><li><b>독립 검증:</b> 수집하지 않은 작업자가 출처를 다시 열어 대조</li><li><b>세 모델 다수결:</b> Opus·Sonnet·Fable × 판정자 2명, 2표 이상 같으면 확정</li><li><b>코드 대조:</b> 인용 글자를 원문과 한 글자씩 맞춤</li></ul></div>
+    <div class="box after"><span class="lab">아래 숫자 읽는 법 (구조는 다음 쪽)</span><ul><li><b>고친 것:</b> 쓴 모델과 다른 모델이 원문과 대조해 실제로 고친 칸</li><li><b>모인 것:</b> 여러 모델 판정이 같아진 정도(확정 비율, 일치도)</li><li>모두 작업 기록에 남은 값. 사람 검토는 회신 대기</li></ul></div>
   </div>
   <div class="body c4" style="flex:0 0 auto">
-    <div class="box stat"><div class="big">512<small>칸</small></div><span>METT-TC 정정 (카드 176장을 다른 모델이 원문으로 확인)</span></div>
-    <div class="box stat"><div class="big">0<small>건</small></div><span>원문과 다른 인용 (코드 대조)</span></div>
-    <div class="box stat"><div class="big">91~98<small>%</small></div><span>같은 모델 두 판정자 일치 (출처 등급)</span></div>
-    <div class="box stat"><div class="big">29 → 0</div><span>검색용 요약 글에 남은 나라·군대 이름 (검증 전 → 후)</span></div>
+    <div class="box stat"><div class="big">512<small>칸</small></div><span><b>고친 것</b> · METT-TC 칸 정정(삭제 6칸 별도). 카드 176장, Opus가 채우고 Sonnet이 원문 대조</span></div>
+    <div class="box stat"><div class="big">57<small>/360칸</small></div><span><b>고친 것</b> · 검색용 요약 글 시범 30장. Opus·Haiku가 따로 지적하고 작성자와 토론</span></div>
+    <div class="box stat"><div class="big">89<small>%</small></div><span><b>모인 것</b> · 출처 1,903개 중 1,692개가 세 모델 다수결로 확정. 나머지는 보수적 값·사람</span></div>
+    <div class="box stat"><div class="big">0.30 → 0.80</div><span><b>모인 것</b> · 검색 정답 1,559쌍의 판정 일치도(카파). Claude·GPT 토론 전 → 후</span></div>
   </div>
-  <p class="take">보고서와 그래프에는 확정된 값만 씁니다. 셋이 모두 다른 칸은 "판정 갈림"으로 두고 쓰지 않습니다.</p>
+  <p class="take">보고서와 그래프에는 확정된 값만 씁니다. 인용 글자는 프로그램으로 원문과 한 글자씩 대조했습니다(카드 176장, 불일치 0건).</p>
 </section>
 
 <!-- 6 멀티 에이전트 -->
@@ -232,17 +232,17 @@
     <div><b>Opus · Sonnet · Fable</b><span>모델마다 2명, 서로 안 봄</span></div>
     <div><b>모델 안 두 판정자 대조</b><span>다르면 그 모델은 기권</span></div>
     <div><b>세 모델 다수결</b><span>2표 이상 같으면 확정</span></div>
-    <div><b>코드</b><span>확정값만 카드에, 갈림은 표시</span></div>
-    <div class="r">검색용 요약 글<br><span>METT-TC 다시 쓰기</span></div>
+    <div><b>프로그램</b><span>확정값만 카드에. 안 모이면 보수적 값·사람</span></div>
+    <div class="r">검색용 요약 글<br><span>METT-TC 다시 쓰기 (시범 30장)</span></div>
     <div><b>Sonnet</b><span>이름 없는 문장으로 작성</span></div>
     <div><b>Opus · Haiku 따로</b><span>칸마다 원문과 대조</span></div>
     <div><b>작성자와 토론</b><span>한쪽 지적 29칸 중 25칸 수용</span></div>
-    <div><b>코드</b><span>나라·군대 이름, 날짜 점검</span></div>
+    <div><b>프로그램</b><span>나라·군대 이름, 날짜 점검</span></div>
     <div class="r">검색 시험 정답<br><span>관련 0·1·2점, 1,559쌍</span></div>
     <div><b>Claude · GPT</b><span>서로 안 보고 판정</span></div>
     <div><b>상대 근거 읽고 반박</b><span>카드 문장을 인용해야 함</span></div>
     <div><b>Gemini 심판</b><span>토론 뒤에도 갈린 193쌍</span></div>
-    <div><b>사람</b><span>셋 다 다른 3쌍 + 표본</span></div>
+    <div><b>사람</b><span>셋 다 다른 3쌍 + 표본 (회신 대기)</span></div>
   </div>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">원칙 1</span><h3>같은 모델은 자기 실수를 못 본다</h3><p>쓰는 모델과 검증하는 모델을 반드시 다르게</p></div>
