@@ -164,11 +164,11 @@
 <section class="slide" data-t="구성 설계">
   <div class="hd"><span class="no">3 · 웹앱 구성 설계</span><h1>모델은 읽고 쓰고, 숫자와 규칙은 코드가 지킨다</h1></div>
   <div class="flow">
-    <div class="box"><span class="who w-code">코드</span><h3>① 입력·보안</h3><p>입장 + METT-TC 8칸. 부대 번호·좌표·작전계획은 차단</p></div>
+    <div class="box"><span class="who w-code">웹앱</span><h3>① 입력</h3><p>입장, METT-TC, 작전 제한사항, 알고 싶은 것</p></div>
     <div class="ar">→</div>
-    <div class="box"><span class="who w-code">임베딩</span><h3>② 검색</h3><p>카드마다 공격측·방어측 벡터 2개(1,732개). 상위 30건</p></div>
+    <div class="box"><span class="who w-code">임베딩</span><h3>② 검색</h3><p>866개 카드마다 공격측·방어측 벡터 2개(1,732개). 상위 30건</p></div>
     <div class="ar">→</div>
-    <div class="box"><span class="who w-model">빠른 모델</span><h3>③ 재순위</h3><p>알고 싶은 문제에 쓸모 0~10점. 5점 이상 최대 10건</p></div>
+    <div class="box"><span class="who w-model">빠른 모델</span><h3>③ 재순위</h3><p>30건 사례가 질문자가 알고 싶은 것에 답을 주는지 채점(0~10점), 상위 10건 제공</p></div>
     <div class="ar">→</div>
     <div class="box"><span class="who w-code">코드</span><h3>④ 분석</h3><p>출처가 꼽은 유리·불리 요인을 "N건 중 k건"으로</p></div>
     <div class="ar">→</div>
@@ -177,8 +177,8 @@
     <div class="box"><span class="who w-code">코드</span><h3>⑥ 사후 검증</h3><p>숫자·인용을 카드와 대조, 예측 표현 문장 제거</p></div>
   </div>
   <div class="body c2" style="flex:0 0 auto">
-    <div class="box"><span class="lab">모델이 하는 일</span><ul><li>질문 의도 읽기, 후보 사례의 쓸모 매기기</li><li>사례를 근거로 보고서 문장 쓰기(문장마다 출처)</li><li>고른 사례에 대한 질문에 원문을 인용해 답하기(챗봇)</li></ul></div>
-    <div class="box"><span class="lab">코드가 하는 일 (모델이 바꿀 수 없음)</span><ul><li>보안 점검, 남기는 기준(5점)과 순위</li><li>건수·비율 계산, 숫자·인용 대조, 예측 표현 제거</li><li>챗봇 답의 인용·숫자가 원문에 없으면 그 문장을 뺌</li></ul></div>
+    <div class="box"><span class="lab">모델이 하는 일</span><ul><li>후보 사례가 알고 싶은 것에 답을 주는지 채점</li><li>사례를 근거로 보고서 문장 쓰기(문장마다 출처)</li><li>고른 사례에 대한 질문에 원문을 인용해 답하기(챗봇)</li></ul></div>
+    <div class="box"><span class="lab">코드가 하는 일 (모델이 바꿀 수 없음)</span><ul><li>보안 점검, 남기는 기준(5점 이상)과 순위(최대 10건)</li><li>건수·비율 계산, 숫자·인용 대조, 예측 표현 제거</li><li>챗봇 답의 인용·숫자가 원문에 없으면 그 문장을 뺌</li></ul></div>
   </div>
   <div class="body c4" style="flex:0 0 auto;grid-template-columns:repeat(5,1fr)">
     <div class="box"><span class="lab">보고서 Ⅰ</span><h3>사례 구성과 상황 비교</h3><p>찾은 사례의 구성, 질문과 사례의 METT-TC</p></div>
@@ -187,7 +187,7 @@
     <div class="box"><span class="lab">Ⅳ</span><h3>관련 사례 종합 분석</h3><p>사례 전체를 가로지르는 양상</p></div>
     <div class="box"><span class="lab">Ⅴ</span><h3>적용 시 주의사항</h3><p>지금 상황에 옮길 때의 한계</p></div>
   </div>
-  <p class="note">Next.js · OpenRouter · Vercel. 허가된 사용자만 로그인. 결과는 한글 파일(HWPX)로 내려받기. ③ 재순위는 2026-11-30 결정(D-104), 2026-12-01 배포. 보고서 글·챗봇 답은 무료 모델(D-109·D-114).</p>
+  <p class="note">Next.js · OpenRouter · Vercel. 허가된 사용자만 로그인. 한글 파일(HWPX) 내려받기. ③ 재순위 D-104(12-01 배포). 보고서 글·챗봇 답은 무료 모델(D-109·D-114).</p>
 </section>
 
 <!-- 4 군집화 -->
