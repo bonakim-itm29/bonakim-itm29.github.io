@@ -114,7 +114,7 @@
   <div class="body c21" style="flex:0 0 auto">
     <div class="body c2" style="align-items:stretch">
       <div class="box before"><span class="lab">기존 방식</span><h3>참모 수작업 탐색</h3><ul><li>검색어 의존적 사례 탐색으로 재현성 낮음</li><li>장문 전사 원문의 판독·요약 부담</li><li>수치·인용의 출처 추적 곤란</li></ul></div>
-      <div class="box after"><span class="lab">웹앱</span><h3>상황 입력 기반 사례 검색</h3><ul><li>입장·METT-TC 구조화 입력</li><li>유사 사례 최대 10건, 분석 보고서(선택), 사례 기반 질의응답(RAG 챗봇)</li><li>문장 단위 출처 제시, 수치는 프로그램 산출</li></ul></div>
+      <div class="box after"><span class="lab">웹앱</span><h3>상황 입력 기반 사례 검색</h3><ul><li>입장·METT-TC 구조화 입력</li><li>유사 사례 최대 10건, 분석 보고서(선택), 사례 기반 질의응답(RAG 챗봇)</li><li>문장 단위 출처 제시, 수치는 규칙 기반 자동 산출</li></ul></div>
     </div>
     <div class="body c2">
       <div class="box stat"><div class="big">657<small>건</small></div><span>전투 (카드 866장)</span></div>
@@ -164,7 +164,7 @@
 
 <!-- 3 구성 설계 -->
 <section class="slide" data-t="구성 설계">
-  <div class="hd"><span class="no">3 · 웹앱 구성 설계</span><h1>LLM은 해석·서술, 수치·규칙은 프로그램이 통제하는 구조</h1></div>
+  <div class="hd"><span class="no">3 · 웹앱 구성 설계</span><h1>LLM은 해석·서술, 수치·규칙은 웹앱이 통제하는 구조</h1></div>
   <div class="flow">
     <div class="box"><div class="whos"><span class="who w-code">웹앱</span></div><h3>① 입력</h3><p>입장, METT-TC, 작전 제한사항, 알고 싶은 것</p></div>
     <div class="ar">→</div>
@@ -239,12 +239,12 @@
     <div><b>Opus · Sonnet · Fable</b><span>모델별 독립 판정자 2인(블라인드)</span></div>
     <div><b>모델 내 판정자 간 일치 검사</b><span>불일치 시 해당 모델 기권. 불일치율: 요인 17%, 결과 4%, 출처 6~19%</span></div>
     <div><b>모델 간 다수결 합의</b><span>3개 모델 중 2표 이상 일치 시 확정</span></div>
-    <div><b>규칙 기반 확정(프로그램)</b><span>합의값만 반영. 미합의 시 보수적 기본값·전문가 검토</span></div>
+    <div><b>규칙 기반 자동 확정</b><span>합의값만 반영. 미합의 시 보수적 기본값·전문가 검토</span></div>
     <div class="r">검색용 요약문 생성<br><span>METT-TC 기반 재작성 (파일럿 30건)</span></div>
     <div><b>Sonnet</b><span>고유명사 비식별화 문장 생성</span></div>
     <div><b>Opus · Haiku 교차 검증</b><span>항목별 원문 근거 대조(Grounding)</span></div>
     <div><b>생성 모델과 토론</b><span>단일 검증자 지적 29칸 중 25칸 수용</span></div>
-    <div><b>규칙 기반 점검(프로그램)</b><span>국가·부대명, 날짜 잔존 여부</span></div>
+    <div><b>규칙 기반 자동 검증</b><span>국가·부대명, 날짜 잔존 여부 자동 대조</span></div>
     <div class="r">검색 성능 평가 기준 데이터셋<br><span>Ground Truth · 질의–사례 관련성 판정(0·1·2), 1,559쌍</span></div>
     <div><b>Claude · GPT</b><span>이종 LLM 독립 판정</span></div>
     <div><b>토론 기반 합의</b><span>카드 문장을 근거로 상호 반박</span></div>
@@ -337,7 +337,7 @@
   <div class="hd"><span class="no">10 · 결론</span></div>
   <h1>검증된 사례를,<br>질의에 맞게, 근거와 함께 제공</h1>
   <div class="body c3" style="flex:0 0 auto">
-    <div class="box"><span class="lab">자료</span><div class="big">866<small>장</small></div><p>공개 원문 1,098건 기반, 독립 검증·세 모델 다수결·프로그램 대조를 거친 카드</p></div>
+    <div class="box"><span class="lab">자료</span><div class="big">866<small>장</small></div><p>공개 원문 1,098건 기반, 독립 검증·세 모델 다수결·인용문 원문 일치 자동 대조를 거친 카드</p></div>
     <div class="box"><span class="lab">검색</span><div class="big">0.587 → 0.816</div><p>토론 기반 평가 기준 데이터셋으로 측정한 순위 정확도(AUC, 상위 30건 내)</p></div>
     <div class="box"><span class="lab">신뢰</span><div class="big">0.30 → 0.80</div><p>평가 기준 데이터셋 판정자 간 일치도(카파). 작성·검증 에이전트 분리 및 토론의 결과</p></div>
   </div>
