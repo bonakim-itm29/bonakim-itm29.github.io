@@ -262,22 +262,16 @@
         <div class="stat"><span>토론 전 일치도</span><div class="big" style="color:var(--muted)">0.30</div><span>카파 · 54.6%</span></div>
         <div class="stat"><span>토론 후 일치도</span><div class="big" style="color:var(--accent)">0.80</div><span>카파 · 87.6%</span></div>
       </div></div>
-    <div class="box"><span class="lab">임베딩 입력별 검색 성능 (판정 카드 전체, 질의 30개)</span>
-      <div class="bars">
-        <div class="bar"><span>카드 요약문 (이전)</span><div class="tr"><i style="width:27.4%"></i></div><span class="v">0.637</span></div>
-        <div class="bar hi"><span>METT-TC + 영향 요소</span><div class="tr"><i style="width:39.6%"></i></div><span class="v">0.698</span></div>
-      </div>
-      <p class="note">질의 내 AUC: 관련 카드가 무관 카드보다 상위에 위치할 확률. 막대 기준점 0.5(무작위)</p></div>
-    <div class="box"><span class="lab">상위 30건 재순위 비교 (질의 27개)</span>
-      <div class="bars">
-        <div class="bar"><span>임베딩 순서</span><div class="tr"><i style="width:33.2%"></i></div><span class="v">0.666</span></div>
-        <div class="bar hi"><span>재순위</span><div class="tr"><i style="width:63.2%"></i></div><span class="v">0.816</span></div>
-      </div>
-      <p>상위 10건 중 관련 사례 248 → <b>270</b>/300. 임베딩 대비 +0.149</p></div>
+    <div class="box"><span class="lab">임베딩 검색 성능 (질의 30개)</span>
+      <div class="stat"><div class="big" style="color:var(--accent)">0.698</div><span>AUC · METT-TC + 영향 요소 글 임베딩</span></div>
+      <p class="note">AUC: 관련 사례가 무관 사례보다 상위에 위치할 확률(0.5 = 무작위, 1 = 완벽)</p></div>
+    <div class="box"><span class="lab">LLM 재순위 성능 (상위 30건, 질의 27개)</span>
+      <div class="stat"><div class="big" style="color:var(--accent)">0.816</div><span>AUC · 재순위 후 상위 30건 안 순위 정확도</span></div>
+      <p>재순위 상위 10건 중 관련 사례 <b>270</b>/300(90%)</p></div>
   </div>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">적용 기술 1</span><h3>LLM 판정자 기반 관련성 판정</h3><p>이종 LLM(Claude·GPT) 독립 판정 → 근거 기반 토론 → 제3 모델(Gemini) 중재로 평가 기준 데이터셋 구축</p></div>
-    <div class="box"><span class="lab">적용 기술 2</span><h3>임베딩 입력 설계</h3><p>카드 요약문 대신 METT-TC·영향 요소 중심 글을 임베딩(Qwen3, 4,096차원)하여 검색 성능 향상</p></div>
+    <div class="box"><span class="lab">적용 기술 2</span><h3>임베딩 입력 설계</h3><p>METT-TC·영향 요소 중심 글을 공격·방어 쪽별로 임베딩(Qwen3, 4,096차원)</p></div>
     <div class="box"><span class="lab">적용 기술 3</span><h3>LLM 재순위(Reranking)</h3><p>임베딩 상위 30건을 질의 목적 부합도로 0~10점 채점, 5점 이상·최대 10건 제시</p></div>
   </div>
 </section>
@@ -332,7 +326,7 @@
   <h1>검증된 사례를,<br>질의에 맞게, 근거와 함께 제공</h1>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">자료</span><div class="big">866<small>장</small></div><p>공개 원문 1,098건 기반, 독립 검증·세 모델 다수결·인용문 원문 일치 자동 대조를 거친 카드</p></div>
-    <div class="box"><span class="lab">검색</span><div class="big">0.666 → 0.816</div><p>임베딩 순서 대비 LLM 재순위의 순위 정확도(AUC, 상위 30건 내)</p></div>
+    <div class="box"><span class="lab">검색</span><div class="big">0.816</div><p>LLM 재순위 후 순위 정확도(AUC, 상위 30건 내)</p></div>
     <div class="box"><span class="lab">신뢰</span><div class="big">0.30 → 0.80</div><p>평가 기준 데이터셋 판정자 간 일치도(카파). 작성·검증 에이전트 분리 및 토론의 결과</p></div>
   </div>
   <div class="links"><span class="note" style="align-self:center">상세 자료:</span>
