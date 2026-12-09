@@ -232,16 +232,24 @@
 
 <!-- 6 멀티 에이전트 -->
 <section class="slide" data-t="멀티 에이전트">
-  <div class="hd"><span class="no">6 · 멀티 에이전트 구축</span><h1>멀티 에이전트 교차 검증 흐름</h1></div>
-  <p class="msg">단계마다 다른 에이전트가 맡고, 앞 단계 결과를 다음 에이전트가 원문과 대조해 확인함</p>
-  <div class="flow ma">
-    <div class="box"><span class="lab">①</span><h3>카드 작성</h3><div class="whos"><span class="who w-model">Opus</span></div><p>원문에서 사례 카드·METT-TC 작성</p></div>
-    <div class="ar">→</div>
-    <div class="box"><span class="lab">②</span><h3>교차 검증</h3><div class="whos"><span class="who w-model">Opus(별도 에이전트)</span><span class="who w-model">Sonnet</span></div><p>칸마다 원문 대조</p><div class="fn">METT-TC 512칸 정정</div></div>
-    <div class="ar">→</div>
-    <div class="box"><span class="lab">③</span><h3>판정 합의</h3><div class="whos"><span class="who w-model">Opus ×2</span><span class="who w-model">Sonnet ×2</span><span class="who w-model">Fable ×2</span></div><p>요인·결과·출처 신뢰도 독립 판정 → 다수결(2/3) 확정</p><div class="fn">같은 모델 2인 불일치: 요인 17%</div></div>
-    <div class="ar">→</div>
-    <div class="box after"><span class="lab">④</span><h3>검색 평가 기준 구축</h3><div class="whos"><span class="who w-model">Claude Opus</span><span class="who w-model">GPT</span><span class="who w-other">Gemini 중재</span></div><p>질의–사례 1,559쌍 관련성 판정 → 토론 → 중재</p><div class="fn">일치도 κ 0.30 → 0.80</div></div>
+  <div class="hd"><span class="no">6 · 멀티 에이전트 구축</span><h1>작성·검증 에이전트 분리 및 불일치 시 토론 구조</h1></div>
+  <div class="grid-ag" style="grid-template-columns:200px repeat(4,1fr)">
+    <div class="h">작업</div><div class="h">① 생성 / 1차 판정</div><div class="h">② 검증</div><div class="h">③ 불일치 해소</div><div class="h">④ 최종 확정</div>
+    <div class="r">사례 카드 판정<br><span>영향 요인·결과·출처 신뢰도</span></div>
+    <div><b>Opus · Sonnet · Fable</b><span>모델별 독립 판정자 2인(블라인드)</span></div>
+    <div><b>모델 내 판정자 간 일치 검사</b><span>불일치 시 해당 모델 기권. 불일치율: 요인 17%, 결과 4%, 출처 6~19%</span></div>
+    <div><b>모델 간 다수결 합의</b><span>3개 모델 중 2표 이상 일치 시 확정</span></div>
+    <div><b>규칙 기반 확정(프로그램)</b><span>합의값만 반영. 미합의 시 보수적 기본값·전문가 검토</span></div>
+    <div class="r">검색용 요약문 생성<br><span>METT-TC 기반 재작성 (파일럿 30건)</span></div>
+    <div><b>Sonnet</b><span>고유명사 비식별화 문장 생성</span></div>
+    <div><b>Opus · Haiku 교차 검증</b><span>항목별 원문 근거 대조(Grounding)</span></div>
+    <div><b>생성 모델과 토론</b><span>단일 검증자 지적 29칸 중 25칸 수용</span></div>
+    <div><b>규칙 기반 점검(프로그램)</b><span>국가·부대명, 날짜 잔존 여부</span></div>
+    <div class="r">검색 성능 평가 기준 데이터셋<br><span>Ground Truth · 질의–사례 관련성 판정(0·1·2), 1,559쌍</span></div>
+    <div><b>Claude · GPT</b><span>이종 LLM 독립 판정</span></div>
+    <div><b>토론 기반 합의</b><span>카드 문장을 근거로 상호 반박</span></div>
+    <div><b>제3 모델 중재(Gemini)</b><span>토론 후 불일치 193쌍</span></div>
+    <div><b>전문가 검토</b><span>3자 불일치 3쌍 + 무작위 표본</span></div>
   </div>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">원칙 1</span><h3>생성–검증 역할 분리</h3><p>작성 에이전트와 검증 에이전트를 분리하고, 검증 에이전트가 원문 근거와 대조하여 자기 확증 편향 차단</p></div>
