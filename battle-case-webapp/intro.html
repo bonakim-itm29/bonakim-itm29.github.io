@@ -270,7 +270,6 @@
       <p class="note">질의 내 AUC: 관련 카드가 무관 카드보다 상위에 위치할 확률. 막대 기준점 0.5(무작위)</p></div>
     <div class="box"><span class="lab">상위 30건 재순위 비교 (질의 27개)</span>
       <div class="bars">
-        <div class="bar"><span>기존 항목별 판정</span><div class="tr"><i style="width:17.4%"></i></div><span class="v">0.587</span></div>
         <div class="bar"><span>임베딩 순서</span><div class="tr"><i style="width:33.2%"></i></div><span class="v">0.666</span></div>
         <div class="bar hi"><span>재순위</span><div class="tr"><i style="width:63.2%"></i></div><span class="v">0.816</span></div>
       </div>
@@ -333,7 +332,7 @@
   <h1>검증된 사례를,<br>질의에 맞게, 근거와 함께 제공</h1>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">자료</span><div class="big">866<small>장</small></div><p>공개 원문 1,098건 기반, 독립 검증·세 모델 다수결·인용문 원문 일치 자동 대조를 거친 카드</p></div>
-    <div class="box"><span class="lab">검색</span><div class="big">0.587 → 0.816</div><p>토론 기반 평가 기준 데이터셋으로 측정한 순위 정확도(AUC, 상위 30건 내)</p></div>
+    <div class="box"><span class="lab">검색</span><div class="big">0.666 → 0.816</div><p>임베딩 순서 대비 LLM 재순위의 순위 정확도(AUC, 상위 30건 내)</p></div>
     <div class="box"><span class="lab">신뢰</span><div class="big">0.30 → 0.80</div><p>평가 기준 데이터셋 판정자 간 일치도(카파). 작성·검증 에이전트 분리 및 토론의 결과</p></div>
   </div>
   <div class="links"><span class="note" style="align-self:center">상세 자료:</span>
