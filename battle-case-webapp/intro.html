@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유사 전투사례 분석 웹앱</title>
-<meta name="description" content="유사 전투사례 분석 웹앱 최종 발표: 목적, 자료, 구성 설계, 군집화, 신뢰도, 멀티 에이전트, 평가·검증, 저작권, 시연, 한계, 결론">
+<meta name="description" content="유사 전투사례 분석 웹앱 최종 발표: 목적, 자료, 구성 설계, 군집화, 군집화 추가 시험, 신뢰도, 멀티 에이전트, 평가·검증, 저작권, 시연, 한계, 결론">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -61,6 +61,7 @@
   svg .mlab{fill:var(--text);font-size:15px;font-weight:800;paint-order:stroke;stroke:var(--surface);stroke-width:4}
   .figbox{min-height:0}
   .steps{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:stretch;margin-top:6px}.st{border:1px solid var(--line);border-radius:8px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;font-size:.72rem}.st .sn{font-weight:700}.st .sn i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.st .sc{color:var(--muted);line-height:1.35;flex:1}.st em{font-style:normal;font-weight:700}.st em.p{color:var(--good)}.st em.m{color:var(--bad)}.st .sb{display:flex;align-items:center;gap:5px}.st .sb span{height:8px;border-radius:2px;display:block}.st .sb b{font-size:.72rem;font-variant-numeric:tabular-nums}.st .sb b.hi{color:var(--s2)}.sa{align-self:center;color:var(--muted);font-size:.8rem}.stn{font-size:.66rem;color:var(--muted);margin:3px 0 0}
+  .fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) auto) minmax(0,1fr);gap:6px;align-items:stretch;flex:0 0 auto}.fu p{font-size:.84rem}.fu .fn{font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:auto}
   .figbox svg{width:100%;height:auto;max-height:100%;display:block}
   .note{font-size:.8rem;color:var(--muted)}
   .tagp{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
@@ -93,7 +94,7 @@
     .deck{height:auto;padding:0 16px}
     .slide{height:auto;overflow:visible;padding-bottom:96px}
     .c2,.c3,.c4,.c21{grid-template-columns:1fr}
-    .flow,.funnel{flex-direction:column}.flow>.ar{transform:rotate(90deg)}
+    .flow,.funnel{flex-direction:column}.fun{grid-template-columns:1fr}.fun .sa{transform:rotate(90deg);justify-self:center}.flow>.ar{transform:rotate(90deg)}
     .grid-ag{grid-template-columns:1fr}.grid-ag .h{display:none}
     .ctrl{right:16px;bottom:14px}
   }
@@ -207,9 +208,35 @@
   </div>
 </section>
 
-<!-- 5 신뢰도 -->
+<!-- 5 군집화 추가 시험 -->
+<section class="slide" data-t="군집화 추가 시험">
+  <div class="hd"><span class="no">5 · k-means 추가 시험</span><h1>좁혀서, 분명한 항목으로 묶어야 뜻 있는 무리가 나왔다</h1></div>
+  <div class="fun">
+    <div class="box fu"><span class="lab">① 전체 657장</span><p>카드 요약문은 전쟁별로, 분류 항목 글은 지형별로 묶임</p><div class="fn">전쟁 일치 0.75 · 지형 일치 0.887</div></div>
+    <div class="sa">→</div>
+    <div class="box fu"><span class="lab">② 쟁점으로 좁힘 · 시가지 공격 153 · 하천 도하 126</span><p>전술 상황 글로 묶자 가까운 5장 중 같은 전쟁이 56~70%(카드 요약문) → 약 30%. 포위 시가전·기습·상륙·산악 하천처럼 작전 모습으로 묶임</p><div class="fn">실루엣 0.12 이하 · 성패 일치 0.02~0.03</div></div>
+    <div class="sa">→</div>
+    <div class="box fu"><span class="lab">③ 러시아–우크라이나 79장</span><p>지형으로 갈림: 거점 기습 8 · 도시 공격 44 · 개활지 기계화 27</p><div class="fn">실루엣 0.13 · 성패 일치 0.09~0.12</div></div>
+    <div class="sa">→</div>
+    <div class="box fu after"><span class="lab">④ 러-우 도시 공격 44장</span><p>글 대신 요인 26개의 유리·불리 값으로 묶음</p><div class="fn">다시 묶어도 같은 무리 <b>0.88</b>(글 0.42) · 성패 일치 <b>0.39</b></div></div>
+  </div>
+  <div class="body c21">
+    <div class="box"><h3>④의 두 무리 (공격 쪽 기준)</h3>
+      <table class="t"><thead><tr><th>무리</th><th>장</th><th>공격 결과</th><th>출처가 꼽은 공격 쪽 요인</th><th>예</th></tr></thead><tbody>
+      <tr><td style="white-space:nowrap"><b>포위·차단형</b></td><td class="n">24</td><td class="n">성공 21 · 부분 3</td><td>측방 기동·화력·주도권 유리</td><td>데발체베, 마리우폴, 세베로도네츠크, 리만</td></tr>
+      <tr><td style="white-space:nowrap"><b>진격 좌절형</b></td><td class="n">20</td><td class="n">실패 11 · 성공 4 · 부분 3</td><td>측방 기동·지형·지휘관·군수 불리</td><td>키이우, 이르핀, 체르니히우, 수미</td></tr>
+      </tbody></table>
+      <p class="stn">진격 좌절형 20장 중 결과 판단 없음 2장. 세 무리로 나누면 흔들려서 두 무리까지만 봄</p>
+    </div>
+    <div class="box"><span class="lab">주의</span><p>요인의 유리·불리는 출처가 결과를 설명하며 꼽은 것이라, 성패와 맞는 것이 어느 정도 당연하다. 앞으로의 성패를 예측하는 데 쓰지 않고, 이긴 사례와 진 사례가 각각 무엇을 꼽았는지 나눠 보는 데 쓴다</p>
+      <span class="lab">배운 것</span><p>무엇을 넣느냐가 묶는 기준을 정한다. 대상을 쟁점으로 좁히고, 글보다 분명한 항목으로 묶어야 뜻 있는 무리가 나온다</p></div>
+  </div>
+  <p class="stn">실루엣: 0.25를 넘으면 무리가 또렷 · 일치(NMI): 0~1, 무리와 그 항목이 겹치는 정도 · 다시 묶어도 같은 무리(ARI): 80%를 뽑아 100번 다시 묶어 처음 무리와 겹친 정도</p>
+</section>
+
+<!-- 6 신뢰도 -->
 <section class="slide" data-t="신뢰도">
-  <div class="hd"><span class="no">5 · 멀티 에이전트 성과</span><h1>다른 모델이 검증하자 오류가 고쳐지고, 판정이 모였다</h1></div>
+  <div class="hd"><span class="no">6 · 멀티 에이전트 성과</span><h1>다른 모델이 검증하자 오류가 고쳐지고, 판정이 모였다</h1></div>
   <div class="body c2" style="flex:0 0 auto">
     <div class="box before"><span class="lab">한 작업자에게 맡기면</span><ul><li>자기가 쓴 내용을 맞다고 보기 쉽다</li><li>해석이 들어간 칸(유리·불리, 결과)이 한 판단에 좌우된다</li><li>인용이 원문과 조금씩 달라져도 모른다</li></ul></div>
     <div class="box after"><span class="lab">아래 숫자 읽는 법 (구조는 다음 쪽)</span><ul><li><b>고친 것:</b> 쓴 모델과 다른 모델이 원문과 대조해 실제로 고친 칸</li><li><b>모인 것:</b> 여러 모델 판정이 같아진 정도(확정 비율, 일치도)</li><li>모두 작업 기록에 남은 값. 사람 검토는 회신 대기</li></ul></div>
@@ -223,9 +250,9 @@
   <p class="take">보고서와 그래프에는 확정된 값만 씁니다. 인용 글자는 프로그램으로 원문과 한 글자씩 대조했습니다(카드 176장, 불일치 0건).</p>
 </section>
 
-<!-- 6 멀티 에이전트 -->
+<!-- 7 멀티 에이전트 -->
 <section class="slide" data-t="멀티 에이전트">
-  <div class="hd"><span class="no">6 · 멀티 에이전트 구축</span><h1>쓰는 에이전트와 검증하는 에이전트를 나누고, 갈리면 토론시킨다</h1></div>
+  <div class="hd"><span class="no">7 · 멀티 에이전트 구축</span><h1>쓰는 에이전트와 검증하는 에이전트를 나누고, 갈리면 토론시킨다</h1></div>
   <div class="grid-ag">
     <div class="h">일</div><div class="h">① 쓰기 / 1차 판정</div><div class="h">② 검증</div><div class="h">③ 갈리면</div><div class="h">④ 마지막</div>
     <div class="r">사례 카드 판정<br><span>요인·결과·출처</span></div>
@@ -251,9 +278,9 @@
   </div>
 </section>
 
-<!-- 7 평가·검증 -->
+<!-- 8 평가·검증 -->
 <section class="slide" data-t="평가·검증">
-  <div class="hd"><span class="no">7 · 평가 및 검증</span><h1>정답을 토론으로 세우고, 그 정답으로 검색을 쟀다</h1></div>
+  <div class="hd"><span class="no">8 · 평가 및 검증</span><h1>정답을 토론으로 세우고, 그 정답으로 검색을 쟀다</h1></div>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">정답 세우기 (1,559쌍)</span>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -282,9 +309,9 @@
   </div>
 </section>
 
-<!-- 8 저작권 -->
+<!-- 9 저작권 -->
 <section class="slide" data-t="저작권">
-  <div class="hd"><span class="no">8 · AI와 저작권</span><h1>적법하게 얻고, 그대로 내보내지 않고, 학습시키지 않는다</h1></div>
+  <div class="hd"><span class="no">9 · AI와 저작권</span><h1>적법하게 얻고, 그대로 내보내지 않고, 학습시키지 않는다</h1></div>
   <div class="body c2" style="flex:0 0 auto">
     <div class="box"><span class="lab">점검 (2026-11-21)</span>
       <table class="t"><tr><th>무엇을</th><th>결과</th></tr>
@@ -309,9 +336,9 @@
   <p class="note">사실 기록이며 법률 자문이 아닙니다.</p>
 </section>
 
-<!-- 9 시연 -->
+<!-- 10 시연 -->
 <section class="slide" data-t="MVP 시연">
-  <div class="hd"><span class="no">9 · MVP 시연</span><h1>질문 하나로 사례·보고서·챗봇까지</h1></div>
+  <div class="hd"><span class="no">10 · MVP 시연</span><h1>질문 하나로 사례·보고서·챗봇까지</h1></div>
   <div class="body c21">
     <div class="demo">
       <div class="box"><div><h3>모범 질문 고르기: "산악 고지 방어 (드론·포병)"</h3><p>입장 = 방어. 임무·적 상황·지형·가용 부대·시간·민간·제한사항·알고 싶은 것 칸이 채워짐</p></div></div>
@@ -328,9 +355,9 @@
   </div>
 </section>
 
-<!-- 10 한계와 향후 -->
+<!-- 11 한계와 향후 -->
 <section class="slide" data-t="한계·향후">
-  <div class="hd"><span class="no">10 · 한계와 향후 계획</span><h1>아직 남은 것과 다음 단계</h1></div>
+  <div class="hd"><span class="no">11 · 한계와 향후 계획</span><h1>아직 남은 것과 다음 단계</h1></div>
   <div class="body c2" style="flex:0 0 auto">
     <div class="box before"><span class="lab">한계</span><ul>
       <li>검색 정답이 30문항, 모델 판정 중심. 사람 검토표 58줄 회신 대기</li>
@@ -348,9 +375,9 @@
   </div>
 </section>
 
-<!-- 11 결론 -->
+<!-- 12 결론 -->
 <section class="slide cover" data-t="결론">
-  <div class="hd"><span class="no">11 · 결론</span></div>
+  <div class="hd"><span class="no">12 · 결론</span></div>
   <h1>믿을 수 있는 사례를,<br>질문에 맞게, 근거와 함께</h1>
   <div class="body c3" style="flex:0 0 auto">
     <div class="box"><span class="lab">자료</span><div class="big">866<small>장</small></div><p>공개 원문 1,098건에서 독립 검증·세 모델 다수결·코드 대조를 거친 카드</p></div>
@@ -362,7 +389,7 @@
 </section>
 
 </main>
-<div class="ctrl"><span class="cnt" id="cnt">1 / 11</span><button type="button" id="prev">← 이전</button><button type="button" class="next" id="next">다음 →</button></div>
+<div class="ctrl"><span class="cnt" id="cnt">1 / 12</span><button type="button" id="prev">← 이전</button><button type="button" class="next" id="next">다음 →</button></div>
 <div class="prog" id="prog"></div>
 <script>
 const S=[...document.querySelectorAll('.slide')],cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next'),pg=document.getElementById('prog');let cur=0;
