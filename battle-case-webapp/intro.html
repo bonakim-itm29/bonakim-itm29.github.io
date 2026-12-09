@@ -210,28 +210,28 @@
 
 <!-- 5 군집화 추가 시험 -->
 <section class="slide" data-t="군집화 추가 시험">
-  <div class="hd"><span class="no">5 · k-means 추가 시험</span><h1>좁혀서, 분명한 항목으로 묶어야 뜻 있는 무리가 나왔다</h1></div>
+  <div class="hd"><span class="no">5 · k-means 추가 시험</span><h1>분석 대상 한정에 따른 군집화 결과 비교</h1></div>
   <div class="fun">
-    <div class="box fu"><span class="lab">① 전체 657장</span><p>카드 요약문은 전쟁별로, 분류 항목 글은 지형별로 묶임</p><div class="fn">전쟁 일치 0.75 · 지형 일치 0.887</div></div>
+    <div class="box fu"><span class="lab">① 전체 657건</span><p>카드 요약문은 전쟁별, 분류 항목 글은 지형별로 군집됨</p><div class="fn">전쟁 일치도 0.75 · 지형 일치도 0.887</div></div>
     <div class="sa">→</div>
-    <div class="box fu"><span class="lab">② 쟁점으로 좁힘 · 시가지 공격 153 · 하천 도하 126</span><p>전술 상황 글로 묶자 가까운 5장 중 같은 전쟁이 56~70%(카드 요약문) → 약 30%. 포위 시가전·기습·상륙·산악 하천처럼 작전 모습으로 묶임</p><div class="fn">실루엣 0.12 이하 · 성패 일치 0.02~0.03</div></div>
+    <div class="box fu"><span class="lab">② 쟁점별 한정: 시가지 공격 153건·하천 도하 126건</span><p>인접 5건 중 동일 전쟁 비율 감소(카드 요약문 56~70% → 전술 상황 글 약 30%). 작전 양상별로 군집됨</p><div class="fn">실루엣 0.12 이하 · 성패 일치도 0.02~0.03</div></div>
     <div class="sa">→</div>
-    <div class="box fu"><span class="lab">③ 러시아–우크라이나 79장</span><p>지형으로 갈림: 거점 기습 8 · 도시 공격 44 · 개활지 기계화 27</p><div class="fn">실루엣 0.13 · 성패 일치 0.09~0.12</div></div>
+    <div class="box fu"><span class="lab">③ 러시아–우크라이나 전쟁 79건</span><p>지형별로 구분됨: 거점 기습 8건, 도시 공격 44건, 개활지 기계화 27건</p><div class="fn">실루엣 0.13 · 성패 일치도 0.09~0.12</div></div>
     <div class="sa">→</div>
-    <div class="box fu after"><span class="lab">④ 러-우 도시 공격 44장</span><p>글 대신 요인 26개의 유리·불리 값으로 묶음</p><div class="fn">다시 묶어도 같은 무리 <b>0.88</b>(글 0.42) · 성패 일치 <b>0.39</b></div></div>
+    <div class="box fu after"><span class="lab">④ 러-우 도시 공격 44건</span><p>글 대신 영향 요인 26개의 유리·불리 값으로 군집함</p><div class="fn">재현도 <b>0.88</b>(글 기준 0.42) · 성패 일치도 <b>0.39</b></div></div>
   </div>
   <div class="body c21">
-    <div class="box"><h3>④의 두 무리 (공격 쪽 기준)</h3>
-      <table class="t"><thead><tr><th>무리</th><th>장</th><th>공격 결과</th><th>출처가 꼽은 공격 쪽 요인</th><th>예</th></tr></thead><tbody>
-      <tr><td style="white-space:nowrap"><b>포위·차단형</b></td><td class="n">24</td><td class="n">성공 21 · 부분 3</td><td>측방 기동·화력·주도권 유리</td><td>데발체베, 마리우폴, 세베로도네츠크, 리만</td></tr>
-      <tr><td style="white-space:nowrap"><b>진격 좌절형</b></td><td class="n">20</td><td class="n">실패 11 · 성공 4 · 부분 3</td><td>측방 기동·지형·지휘관·군수 불리</td><td>키이우, 이르핀, 체르니히우, 수미</td></tr>
+    <div class="box"><h3>④의 군집 결과 (공격 측 기준)</h3>
+      <table class="t"><thead><tr><th>군집</th><th>건수</th><th>공격 결과</th><th>출처 제시 공격 측 요인</th><th>주요 사례</th></tr></thead><tbody>
+      <tr><td style="white-space:nowrap"><b>포위·차단형</b></td><td class="n">24</td><td class="n">성공 21, 부분 3</td><td>측방 기동·화력·주도권 유리</td><td>데발체베, 마리우폴, 세베로도네츠크, 리만</td></tr>
+      <tr><td style="white-space:nowrap"><b>진격 좌절형</b></td><td class="n">20</td><td class="n">실패 11, 성공 4, 부분 3</td><td>측방 기동·지형·지휘관·군수 불리</td><td>키이우, 이르핀, 체르니히우, 수미</td></tr>
       </tbody></table>
-      <p class="stn">진격 좌절형 20장 중 결과 판단 없음 2장. 세 무리로 나누면 흔들려서 두 무리까지만 봄</p>
+      <p class="stn">진격 좌절형에 결과 미판정 2건 포함. 군집 3개 이상은 재현도가 낮아 2개까지만 제시함</p>
     </div>
-    <div class="box"><span class="lab">주의</span><p>요인의 유리·불리는 출처가 결과를 설명하며 꼽은 것이라, 성패와 맞는 것이 어느 정도 당연하다. 앞으로의 성패를 예측하는 데 쓰지 않고, 이긴 사례와 진 사례가 각각 무엇을 꼽았는지 나눠 보는 데 쓴다</p>
-      <span class="lab">배운 것</span><p>무엇을 넣느냐가 묶는 기준을 정한다. 대상을 쟁점으로 좁히고, 글보다 분명한 항목으로 묶어야 뜻 있는 무리가 나온다</p></div>
+    <div class="box"><span class="lab">유의 사항</span><p>영향 요인의 유리·불리는 출처가 결과를 설명하며 제시한 값이므로, 성패와의 일치는 일정 부분 예상된 결과임. 성패 예측 용도가 아니라 성공·실패 사례가 각각 제시한 요인을 구분하는 용도로 활용함</p>
+      <span class="lab">종합</span><p>임베딩 입력 항목이 군집 기준을 결정함. 분석 대상을 쟁점별로 한정하고 명확한 항목 값으로 군집해야 해석 가능한 군집이 도출됨</p></div>
   </div>
-  <p class="stn">실루엣: 0.25를 넘으면 무리가 또렷 · 일치(NMI): 0~1, 무리와 그 항목이 겹치는 정도 · 다시 묶어도 같은 무리(ARI): 80%를 뽑아 100번 다시 묶어 처음 무리와 겹친 정도</p>
+  <p class="stn">실루엣: 0.25 초과 시 군집이 뚜렷함 · 일치도(NMI): 0~1, 군집과 해당 항목의 일치 정도 · 재현도(ARI): 80% 표본을 100회 재군집하여 원 군집과 비교한 일치 정도</p>
 </section>
 
 <!-- 6 신뢰도 -->
